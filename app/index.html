@@ -1,468 +1,428 @@
 <!DOCTYPE html>
-<html lang="en" class="dark">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>The Robert Science - EdTech Platform</title>
-  <script src="https://tailwindcss.com"></script>
-  <link rel="stylesheet" href="https://cloudflare.com" />
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          colors: {
-            darkbg: '#0b0e17',
-            darkcard: '#131826',
-            darkborder: '#1f273d',
-            brand: '#5b50ec',
-            brandhover: '#4a40d4'
-          }
-        }
-      }
-    };
-  </script>
+  <title>The Robert Science - Online EdTech App</title>
   <style>
-    ::-webkit-scrollbar { width: 5px; height: 5px; }
-    ::-webkit-scrollbar-thumb { background: #2d3748; border-radius: 9999px; }
-    .active-nav { background: #5b50ec !important; color: #ffffff !important; }
-    .active-nav i { color: #ffffff !important; }
+    :root {
+      --bg: #0b0e17;
+      --card: #131826;
+      --border: #1f273d;
+      --brand: #5b50ec;
+      --brand-hover: #483dd8;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --green: #10b981;
+      --amber: #f59e0b;
+      --rose: #ef4444;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; }
+    body { background: var(--bg); color: var(--text); min-height: 100vh; }
+    .hidden { display: none !important; }
+    button { cursor: pointer; border: none; border-radius: 10px; font-weight: 600; transition: 0.2s; }
+    input, select { width: 100%; background: var(--bg); color: var(--text); border: 1px solid var(--border); padding: 12px 14px; border-radius: 10px; font-size: 14px; outline: none; }
+    input:focus, select:focus { border-color: var(--brand); }
+    .login-wrap { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 16px; }
+    .login-card { width: 100%; max-width: 400px; background: var(--card); border: 1px solid var(--border); border-radius: 20px; padding: 28px; box-shadow: 0 20px 40px rgba(0,0,0,0.5); }
+    .logo-badge { width: 56px; height: 56px; margin: 0 auto 14px; border-radius: 14px; background: rgba(91,80,236,0.18); color: var(--brand); display: flex; align-items: center; justify-content: center; font-size: 26px; font-weight: 800; }
+    .btn-primary { width: 100%; padding: 13px; background: var(--brand); color: #fff; font-size: 14px; margin-top: 12px; }
+    .btn-primary:hover { background: var(--brand-hover); }
+    .btn-green { width: 100%; padding: 13px; background: var(--green); color: #fff; font-size: 14px; margin-top: 12px; }
+    .topbar { height: 58px; background: var(--card); border-bottom: 1px solid var(--border); padding: 0 16px; display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 20; }
+    .nav-strip { display: flex; gap: 8px; overflow-x: auto; padding: 12px 16px; background: var(--card); border-bottom: 1px solid var(--border); }
+    .nav-strip::-webkit-scrollbar { display: none; }
+    .tab-btn { padding: 8px 14px; background: var(--bg); color: var(--muted); border: 1px solid var(--border); font-size: 12px; white-space: nowrap; }
+    .tab-btn.active { background: var(--brand); color: #fff; border-color: var(--brand); }
+    .container { max-width: 1000px; margin: 0 auto; padding: 16px; }
+    .hero-banner { background: linear-gradient(135deg, #5b50ec, #312e81); border-radius: 18px; padding: 22px; margin-bottom: 18px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 16px; }
+    .pill { display: inline-block; padding: 4px 10px; border-radius: 6px; font-size: 11px; font-weight: 700; }
+    .pill-brand { background: rgba(91,80,236,0.2); color: #a5b4fc; }
+    .pill-green { background: rgba(16,185,129,0.2); color: #34d399; }
+    .pill-amber { background: rgba(245,158,11,0.2); color: #fbbf24; }
+    .pill-rose { background: var(--rose); color: #fff; }
+    .video-box { width: 100%; aspect-ratio: 16/9; background: #000; border-radius: 12px; overflow: hidden; }
+    .video-box iframe { width: 100%; height: 100%; border: 0; }
+    .modal-bg { position: fixed; inset: 0; background: rgba(0,0,0,0.8); display: flex; align-items: center; justify-content: center; padding: 16px; z-index: 50; }
+    .modal-box { width: 100%; max-width: 440px; background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 20px; }
+    .space-y > * + * { margin-top: 12px; }
   </style>
 </head>
-<body class="bg-slate-100 text-slate-900 dark:bg-darkbg dark:text-slate-100 font-sans antialiased">
+<body>
 
-  <!-- STUDENT LOGIN SCREEN -->
-  <div id="login-screen" class="min-h-screen flex items-center justify-center p-4 bg-slate-100 dark:bg-darkbg">
-    <div class="w-full max-w-md bg-white dark:bg-darkcard border border-slate-200 dark:border-darkborder rounded-2xl p-8 shadow-2xl">
-      <div class="w-14 h-14 mx-auto mb-4 rounded-xl bg-brand/15 flex items-center justify-center text-brand text-2xl">
-        <i class="fa-solid fa-atom"></i>
-      </div>
-      <h1 class="text-2xl font-bold text-center">The Robert Science</h1>
-      <p class="text-xs text-slate-500 dark:text-slate-400 text-center mt-1">Student Login • Class 8 to 12 &amp; JEE/NEET</p>
+  <!-- 1. STUDENT LOGIN SCREEN -->
+  <div id="login-screen" class="login-wrap">
+    <div class="login-card">
+      <div class="logo-badge">⚛</div>
+      <h2 style="text-align:center; font-size:22px;">The Robert Science</h2>
+      <p style="text-align:center; color:var(--muted); font-size:12px; margin-top:4px;">Online Live Classes • Class 8 to 12 &amp; JEE/NEET</p>
 
-      <div id="step-phone" class="mt-6 space-y-4">
-        <input id="student-name" type="text" placeholder="Enter Your Full Name" class="w-full bg-slate-100 dark:bg-darkbg border border-slate-300 dark:border-darkborder rounded-xl px-4 py-3 text-sm outline-none focus:border-brand" />
-        <div class="flex items-center bg-slate-100 dark:bg-darkbg border border-slate-300 dark:border-darkborder rounded-xl px-4 py-3 focus-within:border-brand">
-          <span class="text-slate-500 font-medium mr-2 text-sm">+91</span>
-          <input id="phone-input" type="tel" maxlength="10" placeholder="10-digit Mobile Number" class="w-full bg-transparent outline-none text-sm" />
-        </div>
-        <button onclick="sendOTP()" class="w-full py-3.5 rounded-xl bg-brand hover:bg-brandhover text-white font-semibold text-sm transition">Get OTP</button>
+      <div id="step-phone" class="space-y" style="margin-top:20px;">
+        <input id="stu-name" type="text" placeholder="Enter Student Full Name" />
+        <input id="stu-phone" type="tel" maxlength="10" placeholder="Enter 10-digit Mobile Number" />
+        <button class="btn-primary" onclick="sendOTP()">Get OTP</button>
       </div>
 
-      <div id="step-otp" class="mt-6 space-y-4 hidden">
-        <input id="otp-input" type="text" maxlength="4" value="1234" class="w-full text-center tracking-[0.6em] font-bold text-lg bg-slate-100 dark:bg-darkbg border border-slate-300 dark:border-darkborder rounded-xl py-3 outline-none focus:border-brand" />
-        <p class="text-xs text-center text-slate-400">Demo OTP: <b>1234</b></p>
-        <button onclick="verifyOTP()" class="w-full py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-sm transition">Verify &amp; Enter Class</button>
+      <div id="step-otp" class="space-y hidden" style="margin-top:20px;">
+        <input id="stu-otp" type="text" maxlength="4" value="1234" style="text-align:center; letter-spacing:8px; font-size:18px; font-weight:bold;" />
+        <p style="text-align:center; font-size:12px; color:var(--muted);">Demo OTP: <b>1234</b></p>
+        <button class="btn-green" onclick="verifyOTP()">Verify &amp; Enter Class</button>
       </div>
     </div>
   </div>
 
-  <!-- MAIN APP -->
-  <div id="app-shell" class="hidden min-h-screen flex">
-    <div id="sidebar-backdrop" onclick="toggleSidebar()" class="fixed inset-0 bg-black/60 z-30 hidden lg:hidden"></div>
-
-    <!-- SIDEBAR -->
-    <aside id="sidebar" class="fixed lg:static inset-y-0 left-0 z-40 w-64 bg-white dark:bg-darkcard border-r border-slate-200 dark:border-darkborder flex flex-col transform -translate-x-full lg:translate-x-0 transition-transform duration-200">
-      <div class="p-4 border-b border-slate-200 dark:border-darkborder flex items-center justify-between">
-        <div class="flex items-center gap-2.5">
-          <div class="w-9 h-9 rounded-lg bg-brand flex items-center justify-center text-white"><i class="fa-solid fa-atom"></i></div>
-          <div>
-            <h2 class="font-bold text-sm leading-tight">The Robert Science</h2>
-            <p class="text-[10px] uppercase text-slate-400">EdTech Platform</p>
-          </div>
+  <!-- 2. MAIN ONLINE APP -->
+  <div id="main-app" class="hidden">
+    <header class="topbar">
+      <div style="display:flex; align-items:center; gap:10px;">
+        <span style="background:var(--brand); color:#fff; width:34px; height:34px; border-radius:9px; display:flex; align-items:center; justify-content:center; font-weight:800;">⚛</span>
+        <div>
+          <div style="font-weight:700; font-size:15px;">The Robert Science</div>
+          <div id="cloud-status" style="font-size:10px; color:var(--green);">● Online Ready</div>
         </div>
-        <button onclick="toggleTheme()" class="w-8 h-8 rounded-full bg-slate-100 dark:bg-darkbg flex items-center justify-center text-amber-400">
-          <i id="theme-icon" class="fa-solid fa-moon text-xs"></i>
-        </button>
       </div>
+      <span id="user-pill" class="pill pill-brand">Hi, Student</span>
+    </header>
 
-      <nav class="flex-1 overflow-y-auto p-3 space-y-2 text-xs">
-        <button onclick="switchTab('study', this)" class="nav-btn active-nav w-full flex items-center gap-3 px-3 py-2.5 rounded-lg font-medium"><i class="fa-solid fa-house w-4"></i><span>Study Dashboard</span></button>
-        <button onclick="switchTab('batches', this)" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-slate-100 dark:hover:bg-darkbg font-medium"><i class="fa-solid fa-layer-group w-4 text-indigo-400"></i><span>Batches (Class 8-12)</span></button>
-        <button onclick="switchTab('live', this)" class="nav-btn w-full flex items-center justify-between px-3 py-2.5 rounded-lg hover:bg-slate-100 dark:hover:bg-darkbg font-medium">
-          <span class="flex items-center gap-3"><i class="fa-solid fa-video w-4 text-rose-500"></i><span>Live Classes</span></span>
-          <span class="px-1.5 py-0.5 text-[9px] font-bold bg-rose-600 text-white rounded animate-pulse">LIVE</span>
-        </button>
-        <button onclick="switchTab('lectures', this)" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-slate-100 dark:hover:bg-darkbg font-medium"><i class="fa-solid fa-circle-play w-4 text-sky-400"></i><span>PW-Style Lectures &amp; PDF</span></button>
-        <button onclick="switchTab('testseries', this)" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-slate-100 dark:hover:bg-darkbg font-medium"><i class="fa-solid fa-file-pen w-4 text-emerald-400"></i><span>Test Series &amp; Quiz</span></button>
-        <button onclick="switchTab('pilab', this)" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-slate-100 dark:hover:bg-darkbg font-medium"><i class="fa-solid fa-flask w-4 text-purple-400"></i><span>Pi Science Lab</span></button>
-        <button onclick="switchTab('saarthi', this)" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-slate-100 dark:hover:bg-darkbg font-medium"><i class="fa-solid fa-robot w-4 text-amber-400"></i><span>Saarthi AI Doubt</span></button>
-        <hr class="border-slate-200 dark:border-darkborder my-2" />
-        <button onclick="switchTab('admin', this)" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-lg bg-amber-500/10 text-amber-500 font-semibold"><i class="fa-solid fa-user-shield w-4"></i><span>Teacher Admin Portal</span></button>
-      </nav>
-    </aside>
+    <nav class="nav-strip">
+      <button class="tab-btn active" onclick="openTab('home', this)">🏠 Study</button>
+      <button class="tab-btn" onclick="openTab('batches', this)">📚 Batches (8-12)</button>
+      <button class="tab-btn" onclick="openTab('live', this)">🔴 Live Class</button>
+      <button class="tab-btn" onclick="openTab('lectures', this)">▶️ Lectures &amp; PDF</button>
+      <button class="tab-btn" onclick="openTab('quiz', this)">📝 Test Series</button>
+      <button class="tab-btn" style="color:var(--amber);" onclick="openTab('admin', this)">🔐 Teacher Admin</button>
+    </nav>
 
-    <!-- MAIN CONTENT WRAPPER -->
-    <div class="flex-1 flex flex-col min-w-0">
-      <header class="h-14 bg-white dark:bg-darkcard border-b border-slate-200 dark:border-darkborder px-4 flex items-center justify-between sticky top-0 z-20">
-        <div class="flex items-center gap-3">
-          <button onclick="toggleSidebar()" class="lg:hidden p-2 rounded-lg bg-slate-100 dark:bg-darkbg"><i class="fa-solid fa-bars"></i></button>
-          <h2 id="page-title" class="font-bold text-sm">Study Dashboard</h2>
+    <main class="container">
+      <!-- TAB 1: STUDY HOME -->
+      <section id="tab-home" class="page-tab space-y">
+        <div class="hero-banner">
+          <span class="pill" style="background:rgba(255,255,255,0.2); color:#fff;">LIVE ONLINE BATCH</span>
+          <h2 id="banner-batch" style="font-size:20px; margin-top:8px;">Class 8 - Neev Foundation 2026</h2>
+          <p style="font-size:12px; color:#e0e7ff; margin-top:4px;">PW-Style Video Lectures • Live Classes • PDF Notes &amp; Tests</p>
+          <button onclick="openTab('batches')" style="margin-top:14px; padding:10px 16px; background:#fbbf24; color:#0f172a; font-size:12px;">Explore Class 8-12 Batches</button>
         </div>
-        <div class="flex items-center gap-2 text-xs">
-          <span class="hidden sm:inline px-2.5 py-1 rounded-full bg-amber-500/10 text-amber-400 font-semibold">⚡ 2050 XP</span>
-          <span id="user-badge" class="px-3 py-1 rounded-full bg-brand/15 text-brand font-bold">Hi, Student</span>
+
+        <div class="grid-2">
+          <div class="card" onclick="openTab('live')" style="cursor:pointer;">
+            <span class="pill pill-rose">LIVE NOW</span>
+            <h3 style="font-size:16px; margin-top:10px;">Join Live Stream</h3>
+            <p style="font-size:12px; color:var(--muted); margin-top:4px;">Watch today's live online class</p>
+          </div>
+          <div class="card" onclick="openTab('lectures')" style="cursor:pointer;">
+            <span class="pill pill-brand">PW-STYLE</span>
+            <h3 style="font-size:16px; margin-top:10px;">Recorded Lectures &amp; PDF</h3>
+            <p style="font-size:12px; color:var(--muted); margin-top:4px;">Chapter-wise videos &amp; study notes</p>
+          </div>
+          <div class="card" onclick="openTab('quiz')" style="cursor:pointer;">
+            <span class="pill pill-green">TEST SERIES</span>
+            <h3 style="font-size:16px; margin-top:10px;">Online Practice Quiz</h3>
+            <p style="font-size:12px; color:var(--muted); margin-top:4px;">Test your Science &amp; Maths preparation</p>
+          </div>
+          <div class="card" onclick="openTab('admin')" style="cursor:pointer;">
+            <span class="pill pill-amber">TEACHER ONLY</span>
+            <h3 style="font-size:16px; margin-top:10px;">Teacher Admin Portal</h3>
+            <p style="font-size:12px; color:var(--muted); margin-top:4px;">Publish new live class, video &amp; PDF online</p>
+          </div>
         </div>
-      </header>
-      <main class="p-4 lg:p-6 flex-1 overflow-y-auto space-y-6">
-                  <!-- TAB 1: STUDY DASHBOARD -->
-        <section id="tab-study" class="tab-section space-y-5">
-          <div class="bg-gradient-to-r from-brand to-indigo-700 rounded-2xl p-6 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <div>
-              <span class="px-2.5 py-1 bg-white/20 rounded-full text-[10px] font-bold uppercase">Active Enrollment</span>
-              <h3 id="active-batch-banner" class="text-xl font-bold mt-2">Class 8 - Neev Foundation 2026</h3>
-              <p class="text-xs text-indigo-100 mt-1">All Live Classes, PW-Style Video Lectures, DPP &amp; PDF Notes</p>
-            </div>
-            <button onclick="switchTab('batches')" class="px-4 py-2.5 bg-amber-400 text-slate-900 font-bold text-xs rounded-xl hover:bg-amber-300 transition">Explore All Batches (8-12)</button>
+      </section>
+
+      <!-- TAB 2: BATCHES -->
+      <section id="tab-batches" class="page-tab hidden space-y">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <h3 style="font-size:16px;">Class 8 to 12 Batches</h3>
+          <span style="font-size:11px; color:var(--green);">Instant Unlock (Free / UPI)</span>
+        </div>
+        <div id="batch-container" class="grid-2"></div>
+      </section>
+            <!-- TAB 3: LIVE CLASS -->
+      <section id="tab-live" class="page-tab hidden space-y">
+        <div class="card space-y">
+          <div class="video-box">
+            <iframe id="live-player" src="https://youtube.com" allowfullscreen></iframe>
+          </div>
+          <div>
+            <span class="pill pill-rose">ONLINE LIVE</span>
+            <h3 id="live-heading" style="font-size:16px; margin-top:8px;">The Robert Science - Live Interactive Class</h3>
+            <p id="live-sub" style="font-size:12px; color:var(--muted); margin-top:4px;">Physics &amp; Science Special Live Stream</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 4: PW-STYLE LECTURES & PDF -->
+      <section id="tab-lectures" class="page-tab hidden space-y">
+        <div style="display:flex; gap:8px; overflow-x:auto; padding-bottom:4px;">
+          <button class="tab-btn active" onclick="renderLectures('All', this)">All</button>
+          <button class="tab-btn" onclick="renderLectures('Physics', this)">Physics</button>
+          <button class="tab-btn" onclick="renderLectures('Chemistry', this)">Chemistry</button>
+          <button class="tab-btn" onclick="renderLectures('Maths', this)">Maths</button>
+          <button class="tab-btn" onclick="renderLectures('Biology', this)">Biology</button>
+        </div>
+        <div id="lectures-container" class="grid-2"></div>
+      </section>
+
+      <!-- TAB 5: ONLINE QUIZ -->
+      <section id="tab-quiz" class="page-tab hidden space-y">
+        <div class="card space-y">
+          <span class="pill pill-green">DAILY PRACTICE TEST</span>
+          <h3 style="font-size:15px;">Q1. What is the SI unit of Electric Charge?</h3>
+          <div class="grid-2">
+            <button class="tab-btn" style="text-align:left; padding:12px;" onclick="answerQuiz(this, false)">A) Ampere</button>
+            <button class="tab-btn" style="text-align:left; padding:12px;" onclick="answerQuiz(this, true)">B) Coulomb</button>
+            <button class="tab-btn" style="text-align:left; padding:12px;" onclick="answerQuiz(this, false)">C) Volt</button>
+            <button class="tab-btn" style="text-align:left; padding:12px;" onclick="answerQuiz(this, false)">D) Ohm</button>
+          </div>
+          <p id="quiz-msg" style="font-size:13px; font-weight:700;"></p>
+        </div>
+      </section>
+
+      <!-- TAB 6: TEACHER ADMIN PORTAL (FIREBASE ONLINE CLOUD) -->
+      <section id="tab-admin" class="page-tab hidden space-y">
+        <div id="admin-lock" class="card space-y">
+          <h3 style="font-size:16px; color:var(--amber);">🔐 Teacher Admin Login</h3>
+          <p style="font-size:12px; color:var(--muted);">Enter Teacher PIN to publish online classes &amp; notes (Demo PIN: <b>1234</b>)</p>
+          <input id="admin-pin" type="password" placeholder="Enter Admin PIN (1234)" />
+          <button class="btn-primary" onclick="unlockAdmin()">Unlock Teacher Panel</button>
+        </div>
+
+        <div id="admin-panel" class="hidden space-y">
+          <div class="card space-y">
+            <h4 style="font-size:14px; color:var(--green);">☁️ Online Cloud Server (Firebase Realtime DB URL)</h4>
+            <p style="font-size:11px; color:var(--muted);">Paste your free Firebase Realtime Database URL below so every student sees your classes live online:</p>
+            <input id="firebase-url" type="text" placeholder="https://firebaseio.com" />
+            <button onclick="saveCloudUrl()" style="padding:10px 14px; background:var(--green); color:#fff; font-size:12px;">Save &amp; Connect Online Server</button>
           </div>
 
-          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
-            <div onclick="switchTab('live')" class="cursor-pointer bg-white dark:bg-darkcard border border-slate-200 dark:border-darkborder p-4 rounded-xl hover:border-brand transition">
-              <div class="w-9 h-9 rounded-lg bg-rose-500/15 text-rose-500 flex items-center justify-center mb-3"><i class="fa-solid fa-video"></i></div>
-              <h4 class="font-bold text-sm">Live Classes</h4>
-              <p class="text-[11px] text-slate-400 mt-0.5">Join running stream</p>
-            </div>
-            <div onclick="switchTab('lectures')" class="cursor-pointer bg-white dark:bg-darkcard border border-slate-200 dark:border-darkborder p-4 rounded-xl hover:border-brand transition">
-              <div class="w-9 h-9 rounded-lg bg-sky-500/15 text-sky-400 flex items-center justify-center mb-3"><i class="fa-solid fa-play"></i></div>
-              <h4 class="font-bold text-sm">All Lectures</h4>
-              <p class="text-[11px] text-slate-400 mt-0.5">Video + PDF Notes</p>
-            </div>
-            <div onclick="switchTab('testseries')" class="cursor-pointer bg-white dark:bg-darkcard border border-slate-200 dark:border-darkborder p-4 rounded-xl hover:border-brand transition">
-              <div class="w-9 h-9 rounded-lg bg-emerald-500/15 text-emerald-400 flex items-center justify-center mb-3"><i class="fa-solid fa-file-lines"></i></div>
-              <h4 class="font-bold text-sm">Test Series</h4>
-              <p class="text-[11px] text-slate-400 mt-0.5">Practice mock tests</p>
-            </div>
-            <div onclick="switchTab('saarthi')" class="cursor-pointer bg-white dark:bg-darkcard border border-slate-200 dark:border-darkborder p-4 rounded-xl hover:border-brand transition">
-              <div class="w-9 h-9 rounded-lg bg-amber-500/15 text-amber-400 flex items-center justify-center mb-3"><i class="fa-solid fa-robot"></i></div>
-              <h4 class="font-bold text-sm">Saarthi AI</h4>
-              <p class="text-[11px] text-slate-400 mt-0.5">Instant doubt solver</p>
-            </div>
+          <div class="card space-y">
+            <h4 style="font-size:14px; color:var(--rose);">🔴 Start / Update Live Class for All Students</h4>
+            <input id="set-live-title" type="text" placeholder="Live Class Topic (e.g. Class 10 Light Reflection Live)" />
+            <input id="set-live-link" type="text" placeholder="Paste YouTube Live Video Link" />
+            <button onclick="publishLiveClass()" style="padding:11px 16px; background:var(--rose); color:#fff; font-size:12px;">Go Live Online Now</button>
           </div>
-        </section>
 
-        <!-- TAB 2: BATCHES (CLASS 8 TO 12 - FREE & UPI) -->
-        <section id="tab-batches" class="tab-section hidden space-y-4">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <h3 class="font-bold text-base">Select Your Batch (Class 8 to 12)</h3>
-            <span class="text-xs text-emerald-400 font-semibold">Instant Activation via Free / UPI</span>
-          </div>
-          <div id="batch-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
-        </section>
-
-        <!-- TAB 3: LIVE CLASSES -->
-        <section id="tab-live" class="tab-section hidden space-y-4">
-          <div class="bg-white dark:bg-darkcard border border-slate-200 dark:border-darkborder rounded-2xl overflow-hidden">
-            <div class="aspect-video bg-black relative">
-              <iframe id="live-frame" class="w-full h-full" src="https://youtube.com" title="TRS Live Class" frameborder="0" allowfullscreen></iframe>
-            </div>
-            <div class="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-              <div>
-                <div class="flex items-center gap-2">
-                  <span class="px-2 py-0.5 bg-rose-600 text-white text-[10px] font-bold rounded">LIVE NOW</span>
-                  <span class="text-xs text-slate-400">Physics • Electrostatics L-04</span>
-                </div>
-                <h3 id="live-title" class="font-bold text-base mt-1">The Robert Science - Live Interactive Class</h3>
-              </div>
-              <div class="flex gap-2">
-                <input id="custom-live-url" type="text" placeholder="Paste YouTube Live Link..." class="bg-slate-100 dark:bg-darkbg border border-slate-300 dark:border-darkborder rounded-lg px-3 py-2 text-xs outline-none" />
-                <button onclick="updateLiveStream()" class="px-3 py-2 bg-brand text-white text-xs font-semibold rounded-lg">Play</button>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <!-- TAB 4: PW-STYLE LECTURES & PDF NOTES -->
-        <section id="tab-lectures" class="tab-section hidden space-y-4">
-          <div class="flex flex-wrap gap-2">
-            <button onclick="filterLectures('All')" class="px-3 py-1.5 rounded-lg bg-brand text-white text-xs font-semibold">All Subjects</button>
-            <button onclick="filterLectures('Physics')" class="px-3 py-1.5 rounded-lg bg-white dark:bg-darkcard border border-slate-200 dark:border-darkborder text-xs">Physics</button>
-            <button onclick="filterLectures('Chemistry')" class="px-3 py-1.5 rounded-lg bg-white dark:bg-darkcard border border-slate-200 dark:border-darkborder text-xs">Chemistry</button>
-            <button onclick="filterLectures('Maths')" class="px-3 py-1.5 rounded-lg bg-white dark:bg-darkcard border border-slate-200 dark:border-darkborder text-xs">Maths</button>
-            <button onclick="filterLectures('Biology')" class="px-3 py-1.5 rounded-lg bg-white dark:bg-darkcard border border-slate-200 dark:border-darkborder text-xs">Biology</button>
-          </div>
-          <div id="lecture-list" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
-        </section>
-
-        <!-- TAB 5: TEST SERIES -->
-        <section id="tab-testseries" class="tab-section hidden space-y-4">
-          <div class="bg-white dark:bg-darkcard border border-slate-200 dark:border-darkborder p-5 rounded-2xl space-y-4">
-            <h3 class="font-bold text-base">Quick Practice Quiz (Class 8-12 Science)</h3>
-            <p class="text-sm font-medium">Q1. What is the SI unit of Electric Charge?</p>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
-              <button onclick="checkQuiz(this, false)" class="p-3 text-left rounded-xl border border-slate-200 dark:border-darkborder hover:border-brand">A) Ampere</button>
-              <button onclick="checkQuiz(this, true)" class="p-3 text-left rounded-xl border border-slate-200 dark:border-darkborder hover:border-brand">B) Coulomb</button>
-              <button onclick="checkQuiz(this, false)" class="p-3 text-left rounded-xl border border-slate-200 dark:border-darkborder hover:border-brand">C) Volt</button>
-              <button onclick="checkQuiz(this, false)" class="p-3 text-left rounded-xl border border-slate-200 dark:border-darkborder hover:border-brand">D) Ohm</button>
-            </div>
-            <p id="quiz-feedback" class="text-xs font-bold"></p>
-          </div>
-        </section>
-
-        <!-- TAB 6: PI LAB -->
-        <section id="tab-pilab" class="tab-section hidden grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div class="bg-white dark:bg-darkcard border border-slate-200 dark:border-darkborder p-5 rounded-2xl">
-            <h4 class="font-bold text-sm">Projectile Motion Simulator</h4>
-            <p class="text-xs text-slate-400 mt-1">Interactive Physics 3D Visualization</p>
-            <button onclick="alert('Launching Projectile Motion 3D Lab...')" class="mt-4 w-full py-2 bg-brand text-white text-xs font-semibold rounded-lg">Launch Lab</button>
-          </div>
-          <div class="bg-white dark:bg-darkcard border border-slate-200 dark:border-darkborder p-5 rounded-2xl">
-            <h4 class="font-bold text-sm">Atomic Structure 3D</h4>
-            <p class="text-xs text-slate-400 mt-1">Chemistry Orbitals &amp; Electron Shells</p>
-            <button onclick="alert('Launching Atomic Structure 3D Lab...')" class="mt-4 w-full py-2 bg-emerald-600 text-white text-xs font-semibold rounded-lg">Launch Lab</button>
-          </div>
-        </section>
-
-        <!-- TAB 7: SAARTHI AI -->
-        <section id="tab-saarthi" class="tab-section hidden bg-white dark:bg-darkcard border border-slate-200 dark:border-darkborder p-5 rounded-2xl space-y-3">
-          <h3 class="font-bold text-base">Saarthi AI Doubt Mentor</h3>
-          <div id="ai-chat-box" class="h-48 overflow-y-auto p-3 rounded-xl bg-slate-100 dark:bg-darkbg text-xs space-y-2">
-            <p class="text-brand font-semibold">Saarthi AI: Namaste! Ask any Physics, Chemistry, Maths or Biology doubt.</p>
-          </div>
-          <div class="flex gap-2">
-            <input id="ai-question" type="text" placeholder="Type your science question..." class="flex-1 bg-slate-100 dark:bg-darkbg border border-slate-300 dark:border-darkborder rounded-xl px-3 py-2.5 text-xs outline-none" />
-            <button onclick="askSaarthi()" class="px-4 py-2.5 bg-brand text-white text-xs font-semibold rounded-xl">Ask</button>
-          </div>
-        </section>
-
-        <!-- TAB 8: TEACHER ADMIN PORTAL -->
-        <section id="tab-admin" class="tab-section hidden bg-white dark:bg-darkcard border border-slate-200 dark:border-darkborder p-5 rounded-2xl space-y-4">
-          <h3 class="font-bold text-base text-amber-500">Teacher Admin Portal - Add New PW-Style Lecture</h3>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-                          <input id="adm-title" type="text" placeholder="Lecture Title (e.g., L-01 Laws of Motion)" class="bg-slate-100 dark:bg-darkbg border border-slate-300 dark:border-darkborder rounded-xl px-3 py-2.5 outline-none" />
-            <select id="adm-subject" class="bg-slate-100 dark:bg-darkbg border border-slate-300 dark:border-darkborder rounded-xl px-3 py-2.5 outline-none">
+          <div class="card space-y">
+            <h4 style="font-size:14px; color:#a5b4fc;">➕ Publish New PW-Style Lecture &amp; PDF</h4>
+            <input id="lec-title" type="text" placeholder="Lecture Title (e.g. L-01 Laws of Motion)" />
+            <select id="lec-sub">
               <option value="Physics">Physics</option>
               <option value="Chemistry">Chemistry</option>
               <option value="Maths">Maths</option>
               <option value="Biology">Biology</option>
             </select>
-            <input id="adm-batch" type="text" placeholder="Batch (e.g., Class 11 - Arjuna)" class="bg-slate-100 dark:bg-darkbg border border-slate-300 dark:border-darkborder rounded-xl px-3 py-2.5 outline-none" />
-            <input id="adm-video" type="text" placeholder="YouTube Video Link" class="bg-slate-100 dark:bg-darkbg border border-slate-300 dark:border-darkborder rounded-xl px-3 py-2.5 outline-none" />
-            <input id="adm-pdf" type="text" placeholder="Google Drive PDF Notes Link" class="sm:col-span-2 bg-slate-100 dark:bg-darkbg border border-slate-300 dark:border-darkborder rounded-xl px-3 py-2.5 outline-none" />
+            <input id="lec-batch" type="text" placeholder="Batch Name (e.g. Class 11 - Arjuna)" />
+            <input id="lec-video" type="text" placeholder="YouTube Video Link" />
+            <input id="lec-pdf" type="text" placeholder="Google Drive PDF Notes Link" />
+            <button onclick="publishLecture()" class="btn-green">Publish Online to All Students</button>
           </div>
-          <button onclick="addNewLecture()" class="px-5 py-3 bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs rounded-xl transition">+ Publish Lecture &amp; PDF</button>
-        </section>
+        </div>
+      </section>
+    </main>
+  </div>
 
-      </main>
+  <!-- UPI MODAL -->
+  <div id="upi-modal" class="modal-bg hidden">
+    <div class="modal-box space-y">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <h3 style="font-size:16px;">UPI Batch Payment</h3>
+        <button onclick="closeModal('upi-modal')" style="background:transparent; color:var(--muted); font-size:18px;">✕</button>
+      </div>
+      <div class="card">
+        <div id="upi-b-name" style="font-weight:700; color:#a5b4fc;"></div>
+        <div id="upi-b-price" style="font-weight:800; color:var(--green); font-size:18px; margin-top:4px;"></div>
+      </div>
+      <p style="font-size:12px; color:var(--muted); text-align:center;">Pay to UPI ID: <b style="color:#fff;">robertscience@upi</b></p>
+      <a id="upi-pay-btn" href="#" style="display:block; text-align:center; padding:12px; background:var(--brand); color:#fff; border-radius:10px; text-decoration:none; font-size:13px; font-weight:700;">Pay via GPay / PhonePe / Paytm</a>
+      <input id="upi-utr" type="text" placeholder="Enter 12-digit UPI Ref / UTR Number" />
+      <button onclick="verifyUpi()" class="btn-green">Verify &amp; Unlock Batch</button>
     </div>
   </div>
 
-  <!-- UPI PURCHASE MODAL -->
-  <div id="upi-modal" class="fixed inset-0 bg-black/75 z-50 hidden flex items-center justify-center p-4">
-    <div class="w-full max-w-sm bg-white dark:bg-darkcard border border-slate-200 dark:border-darkborder rounded-2xl p-6 space-y-4">
-      <div class="flex justify-between items-center">
-        <h3 class="font-bold text-base">UPI Batch Enrollment</h3>
-        <button onclick="closeUpiModal()" class="text-slate-400 hover:text-white"><i class="fa-solid fa-xmark"></i></button>
+  <!-- VIDEO PLAYER MODAL -->
+  <div id="vid-modal" class="modal-bg hidden">
+    <div class="modal-box" style="max-width:650px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+        <h4 id="vid-title" style="font-size:14px;">Lecture Video</h4>
+        <button onclick="closeVideo()" style="padding:6px 12px; background:var(--rose); color:#fff; font-size:12px;">Close</button>
       </div>
-      <div class="p-3 rounded-xl bg-brand/10 border border-brand/30 text-xs">
-        <p class="text-slate-400">Selected Batch:</p>
-        <p id="modal-batch-name" class="font-bold text-sm text-brand mt-0.5">Class 10 - Udaan</p>
-        <p id="modal-batch-price" class="font-bold text-emerald-400 mt-1">₹499</p>
-      </div>
-      <div class="text-center space-y-2 text-xs">
-        <p class="text-slate-400">Pay via GPay / PhonePe / Paytm UPI ID:</p>
-        <p class="font-mono font-bold text-sm bg-slate-100 dark:bg-darkbg py-2 rounded-lg select-all">robertscience@upi</p>
-        <a id="upi-deep-link" href="#" class="block w-full py-2.5 rounded-xl bg-indigo-600 text-white font-semibold">Open UPI App to Pay</a>
-      </div>
-      <input id="utr-input" type="text" placeholder="Enter 12-digit UPI Ref / UTR Number" class="w-full bg-slate-100 dark:bg-darkbg border border-slate-300 dark:border-darkborder rounded-xl px-3 py-2.5 text-xs outline-none" />
-      <button onclick="confirmUpiPurchase()" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs">Verify Payment &amp; Unlock Batch</button>
-    </div>
-  </div>
-
-  <!-- LECTURE VIDEO PLAYER MODAL -->
-  <div id="player-modal" class="fixed inset-0 bg-black/80 z-50 hidden flex items-center justify-center p-4">
-    <div class="w-full max-w-2xl bg-white dark:bg-darkcard rounded-2xl overflow-hidden border border-slate-200 dark:border-darkborder">
-      <div class="p-3 border-b border-slate-200 dark:border-darkborder flex justify-between items-center">
-        <h4 id="player-title" class="font-bold text-sm">Lecture Player</h4>
-        <button onclick="closePlayer()" class="px-2.5 py-1 rounded bg-rose-600 text-white text-xs">Close</button>
-      </div>
-      <div class="aspect-video bg-black">
-        <iframe id="player-iframe" class="w-full h-full" src="" frameborder="0" allowfullscreen></iframe>
+      <div class="video-box">
+        <iframe id="vid-frame" src="" allowfullscreen></iframe>
       </div>
     </div>
   </div>
+    <script>
+    let CLOUD_URL = localStorage.getItem('trs_cloud_url') || '';
 
-  <script>
     const batches = [
-      { id: 'c8', cls: 'Class 8', name: 'Neev Foundation 2026', type: 'FREE', price: 0, desc: 'Complete NCERT Science & Maths + Notes', unlocked: true },
-      { id: 'c9', cls: 'Class 9', name: 'Aarambh Science 2026', type: 'FREE', price: 0, desc: 'Full Physics, Chemistry, Bio & Maths', unlocked: false },
-      { id: 'c10', cls: 'Class 10', name: 'Udaan Board Booster', type: 'PAID', price: 499, desc: 'Board Special Live + PYQs + Test Series', unlocked: false },
-      { id: 'c11', cls: 'Class 11', name: 'Arjuna JEE/NEET 2026', type: 'PAID', price: 999, desc: 'Class 11 Full PCMB + DPP + Saarthi AI', unlocked: false },
-      { id: 'c12', cls: 'Class 12', name: 'Lakshya Target 2026', type: 'PAID', price: 1199, desc: 'Class 12 Boards + JEE/NEET Crash Course', unlocked: false }
+      { cls: 'Class 8', name: 'Neev Foundation 2026', free: true, price: 0, desc: 'Complete Class 8 Science & Maths + Notes', unlocked: true },
+      { cls: 'Class 9', name: 'Aarambh Science 2026', free: true, price: 0, desc: 'Class 9 Physics, Chemistry, Bio & Maths', unlocked: false },
+      { cls: 'Class 10', name: 'Udaan Board Booster', free: false, price: 499, desc: 'Class 10 Board Live + PYQs + Test Series', unlocked: false },
+      { cls: 'Class 11', name: 'Arjuna JEE/NEET 2026', free: false, price: 999, desc: 'Class 11 Full PCMB + DPP + Live Classes', unlocked: false },
+      { cls: 'Class 12', name: 'Lakshya Target 2026', free: false, price: 1199, desc: 'Class 12 Boards + JEE/NEET Full Course', unlocked: false }
     ];
 
-    let lectures = JSON.parse(localStorage.getItem('trs_lectures')) || [
-      { title: 'L-01: Light - Reflection & Refraction', subject: 'Physics', batch: 'Class 10 - Udaan', video: 'https://youtube.com', pdf: 'https://ncert.nic.in' },
-      { title: 'L-01: Chemical Reactions & Equations', subject: 'Chemistry', batch: 'Class 10 - Udaan', video: 'https://youtube.com', pdf: 'https://ncert.nic.in' },
-      { title: 'L-01: Motion in a Straight Line', subject: 'Physics', batch: 'Class 11 - Arjuna', video: 'https://youtube.com', pdf: 'https://ncert.nic.in' },
-      { title: 'L-01: Electrostatics & Coulomb Law', subject: 'Physics', batch: 'Class 12 - Lakshya', video: 'https://youtube.com', pdf: 'https://ncert.nic.in' }
+    let lectures = [
+      { title: 'L-01: Light - Reflection & Refraction', sub: 'Physics', batch: 'Class 10 - Udaan', video: 'https://youtube.com', pdf: 'https://ncert.nic.in' },
+      { title: 'L-01: Chemical Reactions & Equations', sub: 'Chemistry', batch: 'Class 10 - Udaan', video: 'https://youtube.com', pdf: 'https://ncert.nic.in' },
+      { title: 'L-01: Electrostatics & Coulomb Law', sub: 'Physics', batch: 'Class 12 - Lakshya', video: 'https://youtube.com', pdf: 'https://ncert.nic.in' }
     ];
 
-    let selectedBatchForUpi = null;
+    let activeUpiIdx = null;
+
+    function toEmbedUrl(url) {
+      if (!url) return '';
+      if (url.includes('watch?v=')) return 'https://youtube.com' + url.split('watch?v=')[1].split('&')[0];
+      if (url.includes('youtu.be/')) return 'https://youtube.com' + url.split('youtu.be/')[1].split('?')[0];
+      if (url.includes('/live/')) return 'https://youtube.com' + url.split('/live/')[1].split('?')[0];
+      return url;
+    }
 
     function sendOTP() {
-      const phone = document.getElementById('phone-input').value.trim();
-      if (phone.length < 10) return alert('Please enter a valid 10-digit mobile number.');
+      const p = document.getElementById('stu-phone').value.trim();
+      if (p.length < 10) return alert('Enter valid 10-digit mobile number');
       document.getElementById('step-phone').classList.add('hidden');
       document.getElementById('step-otp').classList.remove('hidden');
     }
 
     function verifyOTP() {
-      const otp = document.getElementById('otp-input').value.trim();
-      if (otp !== '1234') return alert('Invalid OTP! Use 1234 for demo login.');
-      const name = document.getElementById('student-name').value.trim() || 'Student';
-      document.getElementById('user-badge').innerText = 'Hi, ' + name;
+      if (document.getElementById('stu-otp').value.trim() !== '1234') return alert('Use Demo OTP: 1234');
+      const name = document.getElementById('stu-name').value.trim() || 'Student';
+      document.getElementById('user-pill').innerText = 'Hi, ' + name;
       document.getElementById('login-screen').classList.add('hidden');
-      document.getElementById('app-shell').classList.remove('hidden');
+      document.getElementById('main-app').classList.remove('hidden');
       renderBatches();
-      renderLectures('All');
+      syncOnlineData();
     }
 
-    function toggleSidebar() {
-      document.getElementById('sidebar').classList.toggle('-translate-x-full');
-      document.getElementById('sidebar-backdrop').classList.toggle('hidden');
-    }
-
-    function toggleTheme() {
-      document.documentElement.classList.toggle('dark');
-      const isDark = document.documentElement.classList.contains('dark');
-      document.getElementById('theme-icon').className = isDark ? 'fa-solid fa-moon text-xs' : 'fa-solid fa-sun text-xs';
-    }
-
-    function switchTab(tabId, btn) {
-      document.querySelectorAll('.tab-section').forEach(el => el.classList.add('hidden'));
-      document.getElementById('tab-' + tabId).classList.remove('hidden');
+    function openTab(id, btn) {
+      document.querySelectorAll('.page-tab').forEach(el => el.classList.add('hidden'));
+      document.getElementById('tab-' + id).classList.remove('hidden');
       if (btn) {
-        document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active-nav'));
-        btn.classList.add('active-nav');
-        document.getElementById('page-title').innerText = btn.innerText.trim();
-      }
-      if (window.innerWidth < 1024 && !document.getElementById('sidebar').classList.contains('-translate-x-full')) {
-        toggleSidebar();
+        document.querySelectorAll('.nav-strip .tab-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
       }
     }
 
     function renderBatches() {
-      const grid = document.getElementById('batch-grid');
-      grid.innerHTML = batches.map((b, idx) => `
-        <div class="bg-white dark:bg-darkcard border border-slate-200 dark:border-darkborder rounded-2xl p-5 flex flex-col justify-between">
-          <div>
-            <div class="flex justify-between items-center">
-              <span class="px-2.5 py-1 rounded-md bg-brand/15 text-brand text-[11px] font-bold">${b.cls}</span>
-              <span class="px-2.5 py-1 rounded-md text-[11px] font-bold ${b.type === 'FREE' ? 'bg-emerald-500/15 text-emerald-400' : 'bg-amber-500/15 text-amber-400'}">
-                ${b.type === 'FREE' ? 'FREE' : '₹' + b.price}
-              </span>
-            </div>
-            <h4 class="font-bold text-base mt-3">${b.name}</h4>
-            <p class="text-xs text-slate-400 mt-1">${b.desc}</p>
-          </div>
-          <div class="mt-5">
-            ${b.unlocked
-              ? `<button onclick="openBatchStudy('${b.cls} - ${b.name}')" class="w-full py-2.5 rounded-xl bg-emerald-600 text-white text-xs font-bold">Enrolled • Start Studying</button>`
-              : b.type === 'FREE'
-                ? `<button onclick="enrollFree(${idx})" class="w-full py-2.5 rounded-xl bg-brand hover:bg-brandhover text-white text-xs font-bold">Enroll Now (Free)</button>`
-                : `<button onclick="openUpiModal(${idx})" class="w-full py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-900 text-xs font-bold">Buy via UPI (₹${b.price})</button>`
-            }
-          </div>
-        </div>
-      `).join('');
+      document.getElementById('batch-container').innerHTML = batches.map((b, i) => '<div class="card space-y"><div style="display:flex;justify-content:space-between;"><span class="pill pill-brand">' + b.cls + '</span><span class="pill ' + (b.free ? 'pill-green' : 'pill-amber') + '">' + (b.free ? 'FREE' : '₹' + b.price) + '</span></div><h4 style="font-size:16px;">' + b.name + '</h4><p style="font-size:12px;color:var(--muted);">' + b.desc + '</p>' + (b.unlocked ? '<button class="btn-green" onclick="document.getElementById(\'banner-batch\').innerText=\'' + b.cls + ' - ' + b.name + '\';openTab(\'lectures\')">Enrolled • Open Classes</button>' : (b.free ? '<button class="btn-primary" onclick="batches[' + i + '].unlocked=true;alert(\'Batch Unlocked!\');renderBatches();">Enroll Free Now</button>' : '<button class="btn-primary" style="background:var(--amber);color:#0f172a;" onclick="openUpi(' + i + ')">Buy via UPI (₹' + b.price + ')</button>')) + '</div>').join('');
     }
 
-    function enrollFree(idx) {
-      batches[idx].unlocked = true;
-      alert('Congratulations! ' + batches[idx].name + ' is now unlocked for free.');
-      renderBatches();
+    function openUpi(i) {
+      activeUpiIdx = i;
+      const b = batches[i];
+      document.getElementById('upi-b-name').innerText = b.cls + ' - ' + b.name;
+      document.getElementById('upi-b-price').innerText = '₹' + b.price;
+      document.getElementById('upi-pay-btn').href = 'upi://pay?pa=robertscience@upi&pn=TheRobertScience&am=' + b.price + '&cu=INR';
+      document.getElementById('upi-modal').classList.remove('hidden');
     }
 
-    function openBatchStudy(title) {
-      document.getElementById('active-batch-banner').innerText = title;
-      switchTab('lectures');
-    }
+    function closeModal(id) { document.getElementById(id).classList.add('hidden'); }
 
-    function openUpiModal(idx) {
-      selectedBatchForUpi = idx;
-      const b = batches[idx];
-      document.getElementById('modal-batch-name').innerText = b.cls + ' - ' + b.name;
-      document.getElementById('modal-batch-price').innerText = '₹' + b.price;
-      document.getElementById('upi-deep-link').href = `upi://pay?pa=robertscience@upi&pn=TheRobertScience&am=${b.price}&cu=INR`;
-            document.getElementById('upi-modal').classList.remove('hidden');
-    }
-
-    function closeUpiModal() {
-      document.getElementById('upi-modal').classList.add('hidden');
-    }
-
-    function confirmUpiPurchase() {
-      const utr = document.getElementById('utr-input').value.trim();
-      if (utr.length < 6) return alert('Please enter your UPI Transaction / UTR ID after payment.');
-      batches[selectedBatchForUpi].unlocked = true;
-      closeUpiModal();
+    function verifyUpi() {
+      if (document.getElementById('upi-utr').value.trim().length < 6) return alert('Enter valid UTR / Ref No.');
+      batches[activeUpiIdx].unlocked = true;
+      closeModal('upi-modal');
       alert('Payment Verified! Batch Unlocked.');
       renderBatches();
     }
 
-    function renderLectures(filter) {
-      const list = document.getElementById('lecture-list');
-      const filtered = filter === 'All' ? lectures : lectures.filter(l => l.subject === filter);
-      list.innerHTML = filtered.map(l => '<div class="bg-white dark:bg-darkcard border border-slate-200 dark:border-darkborder p-4 rounded-2xl flex flex-col justify-between gap-3"><div><div class="flex items-center gap-2 text-[10px] font-bold"><span class="px-2 py-0.5 rounded bg-brand/15 text-brand">' + l.subject + '</span><span class="text-slate-400">' + l.batch + '</span></div><h4 class="font-bold text-sm mt-2">' + l.title + '</h4></div><div class="flex gap-2"><button onclick="playLecture(\'' + l.title + '\', \'' + l.video + '\')" class="flex-1 py-2 rounded-lg bg-brand text-white text-xs font-semibold"><i class="fa-solid fa-play mr-1"></i> Watch Video</button><a href="' + l.pdf + '" target="_blank" class="px-3 py-2 rounded-lg bg-rose-500/15 text-rose-400 text-xs font-semibold"><i class="fa-solid fa-file-pdf mr-1"></i> PDF Notes</a></div></div>').join('');
-    }
-
-    function filterLectures(sub) { renderLectures(sub); }
-
-    function playLecture(title, url) {
-      document.getElementById('player-title').innerText = title;
-      document.getElementById('player-iframe').src = url;
-      document.getElementById('player-modal').classList.remove('hidden');
-    }
-
-    function closePlayer() {
-      document.getElementById('player-iframe').src = '';
-      document.getElementById('player-modal').classList.add('hidden');
-    }
-
-    function addNewLecture() {
-      const title = document.getElementById('adm-title').value.trim();
-      const subject = document.getElementById('adm-subject').value;
-      const batch = document.getElementById('adm-batch').value.trim() || 'All Batches';
-      let video = document.getElementById('adm-video').value.trim();
-      const pdf = document.getElementById('adm-pdf').value.trim() || '#';
-      if (!title || !video) return alert('Please enter Lecture Title and Video Link.');
-      if (video.includes('watch?v=')) video = video.replace('watch?v=', 'embed/');
-      lectures.unshift({ title, subject, batch, video, pdf });
-      localStorage.setItem('trs_lectures', JSON.stringify(lectures));
-      alert('Lecture & PDF Published Successfully!');
-      renderLectures('All');
-      switchTab('lectures');
-    }
-
-    function updateLiveStream() {
-      let url = document.getElementById('custom-live-url').value.trim();
-      if (!url) return;
-      if (url.includes('watch?v=')) url = url.replace('watch?v=', 'embed/');
-      document.getElementById('live-frame').src = url;
-    }
-
-    function checkQuiz(btn, isCorrect) {
-      const fb = document.getElementById('quiz-feedback');
-      if (isCorrect) {
-        btn.classList.add('bg-emerald-600', 'text-white');
-        fb.innerText = 'Correct! Coulomb is the SI unit of electric charge.';
-        fb.className = 'text-xs font-bold text-emerald-400';
-      } else {
-        btn.classList.add('bg-rose-600', 'text-white');
-        fb.innerText = 'Wrong answer. Try again!';
-        fb.className = 'text-xs font-bold text-rose-400';
+    function renderLectures(sub, btn) {
+      if (btn) {
+        btn.parentElement.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
       }
+      const data = sub === 'All' ? lectures : lectures.filter(l => l.sub === sub);
+      document.getElementById('lectures-container').innerHTML = data.map(l => '<div class="card space-y"><div style="display:flex;justify-content:space-between;font-size:11px;"><span class="pill pill-brand">' + l.sub + '</span><span style="color:var(--muted);">' + l.batch + '</span></div><h4 style="font-size:15px;">' + l.title + '</h4><div style="display:flex;gap:8px;"><button onclick="openVideo(\'' + l.title.replace(/'/g, '') + '\',\'' + l.video + '\')" style="flex:1;padding:10px;background:var(--brand);color:#fff;font-size:12px;">▶ Watch Class</button><a href="' + l.pdf + '" target="_blank" style="padding:10px 14px;background:rgba(239,68,68,0.2);color:#fca5a5;border-radius:10px;text-decoration:none;font-size:12px;font-weight:700;">📄 PDF</a></div></div>').join('');
     }
 
-    function askSaarthi() {
-      const inp = document.getElementById('ai-question');
-      const box = document.getElementById('ai-chat-box');
-      if (!inp.value.trim()) return;
-      box.innerHTML += '<p class="text-right text-slate-300"><b>You:</b> ' + inp.value + '</p>';
-      box.innerHTML += '<p class="text-brand"><b>Saarthi AI:</b> Great question! Check your Batch Notes &amp; Pi Lab simulation for step-by-step concept clarity.</p>';
-      inp.value = '';
-      box.scrollTop = box.scrollHeight;
+    function openVideo(title, url) {
+      document.getElementById('vid-title').innerText = title;
+      document.getElementById('vid-frame').src = toEmbedUrl(url);
+      document.getElementById('vid-modal').classList.remove('hidden');
     }
-      </script>
+
+    function closeVideo() {
+      document.getElementById('vid-frame').src = '';
+      closeModal('vid-modal');
+    }
+
+    function answerQuiz(btn, ok) {
+      const m = document.getElementById('quiz-msg');
+      btn.style.background = ok ? 'var(--green)' : 'var(--rose)';
+      btn.style.color = '#fff';
+      m.innerText = ok ? '✅ Correct Answer! Coulomb is the SI unit of charge.' : '❌ Wrong Answer, try again!';
+      m.style.color = ok ? 'var(--green)' : 'var(--rose)';
+    }
+
+    function unlockAdmin() {
+      if (document.getElementById('admin-pin').value.trim() !== '1234') return alert('Wrong PIN! Use 1234');
+      document.getElementById('admin-lock').classList.add('hidden');
+      document.getElementById('admin-panel').classList.remove('hidden');
+      document.getElementById('firebase-url').value = CLOUD_URL;
+    }
+
+    function saveCloudUrl() {
+      let url = document.getElementById('firebase-url').value.trim().replace(/\/$/, '');
+      if (!url.startsWith('http')) return alert('Enter valid Firebase URL');
+      CLOUD_URL = url;
+      localStorage.setItem('trs_cloud_url', url);
+      alert('Online Cloud Server Connected!');
+      syncOnlineData();
+    }
+
+    async function syncOnlineData() {
+      const localLecs = JSON.parse(localStorage.getItem('trs_saved_lecs') || 'null');
+      if (localLecs) lectures = localLecs;
+      renderLectures('All');
+      if (!CLOUD_URL) return;
+      try {
+        const res = await fetch(CLOUD_URL + '/trs_data.json');
+        const data = await res.json();
+        if (data) {
+          if (data.live) {
+            document.getElementById('live-heading').innerText = data.live.title;
+            document.getElementById('live-player').src = toEmbedUrl(data.live.url);
+          }
+          if (data.lectures) {
+            lectures = Object.values(data.lectures).reverse();
+            renderLectures('All');
+          }
+          document.getElementById('cloud-status').innerText = '● Cloud Synced Live';
+        }
+      } catch (e) {}
+    }
+
+    async function publishLiveClass() {
+      const title = document.getElementById('set-live-title').value.trim();
+      const url = toEmbedUrl(document.getElementById('set-live-link').value.trim());
+      if (!title || !url) return alert('Enter Live Title & YouTube Link');
+      document.getElementById('live-heading').innerText = title;
+      document.getElementById('live-player').src = url;
+      if (CLOUD_URL) {
+        await fetch(CLOUD_URL + '/trs_data/live.json', { method: 'PUT', body: JSON.stringify({ title, url }) });
+      }
+      alert('Live Class is now LIVE for all students!');
+      openTab('live');
+    }
+
+    async function publishLecture() {
+      const title = document.getElementById('lec-title').value.trim();
+      const sub = document.getElementById('lec-sub').value;
+      const batch = document.getElementById('lec-batch').value.trim() || 'All Batches';
+      const video = toEmbedUrl(document.getElementById('lec-video').value.trim());
+      const pdf = document.getElementById('lec-pdf').value.trim() || '#';
+      if (!title || !video) return alert('Enter Lecture Title & Video Link');
+      const item = { title, sub, batch, video, pdf };
+      lectures.unshift(item);
+      localStorage.setItem('trs_saved_lecs', JSON.stringify(lectures));
+      if (CLOUD_URL) {
+        await fetch(CLOUD_URL + '/trs_data/lectures.json', { method: 'POST', body: JSON.stringify(item) });
+      }
+      alert('Lecture & PDF Published Online!');
+      renderLectures('All');
+      openTab('lectures');
+    }
+  </script>
 </body>
 </html>
