@@ -1,919 +1,468 @@
 <!DOCTYPE html>
-<html lang="hi" class="dark">
+<html lang="en" class="dark">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>The Robert Science — EdTech Platform</title>
-    <!-- Tailwind CSS CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            darkMode: 'class',
-            theme: {
-                extend: {
-                    colors: {
-                        brand: {
-                            50: '#eef2ff',
-                            500: '#6366f1',
-                            600: '#4f46e5',
-                            700: '#4338ca',
-                            dark: '#0f172a',
-                            card: '#1e293b'
-                        }
-                    }
-                }
-            }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Robert Science - EdTech Platform</title>
+  <script src="https://tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cloudflare.com" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            darkbg: '#0b0e17',
+            darkcard: '#131826',
+            darkborder: '#1f273d',
+            brand: '#5b50ec',
+            brandhover: '#4a40d4'
+          }
         }
-    </script>
-    <!-- FontAwesome Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <style>
-        .pc-only-hide { display: none; }
-        @media (max-width: 768px) {
-            .mobile-download-show { display: inline-flex !important; }
-        }
-        ::-webkit-scrollbar { width: 6px; height: 6px; }
-        ::-webkit-scrollbar-track { background: transparent; }
-        ::-webkit-scrollbar-thumb { background: #475569; border-radius: 4px; }
-
-        /* Light Mode Custom Support Override */
-        html:not(.dark) body {
-            background-color: #f8fafc !important;
-            color: #0f172a !important;
-        }
-        html:not(.dark) aside, 
-        html:not(.dark) header, 
-        html:not(.dark) footer,
-        html:not(.dark) .bg-slate-900,
-        html:not(.dark) .bg-slate-950 {
-            background-color: #ffffff !important;
-            color: #0f172a !important;
-            border-color: #e2e8f0 !important;
-        }
-        html:not(.dark) .text-white {
-            color: #0f172a !important;
-        }
-        html:not(.dark) .text-slate-300,
-        html:not(.dark) .text-slate-400 {
-            color: #475569 !important;
-        }
-        html:not(.dark) .border-slate-800 {
-            border-color: #e2e8f0 !important;
-        }
-    </style>
+      }
+    };
+  </script>
+  <style>
+    ::-webkit-scrollbar { width: 5px; height: 5px; }
+    ::-webkit-scrollbar-thumb { background: #2d3748; border-radius: 9999px; }
+    .active-nav { background: #5b50ec !important; color: #ffffff !important; }
+    .active-nav i { color: #ffffff !important; }
+  </style>
 </head>
-<body class="bg-slate-950 text-slate-100 font-sans antialiased selection:bg-indigo-500 selection:text-white transition-colors duration-300">
+<body class="bg-slate-100 text-slate-900 dark:bg-darkbg dark:text-slate-100 font-sans antialiased">
 
-    <!-- 1. SPLASH SCREEN -->
-    <div id="splash-screen" class="fixed inset-0 z-50 flex flex-col items-center justify-center bg-slate-950 px-4">
-        <div class="relative flex items-center justify-center w-24 h-24 mb-6 bg-gradient-to-tr from-indigo-600 to-violet-500 rounded-3xl shadow-2xl shadow-indigo-500/30 animate-bounce">
-            <i class="fa-solid fa-graduation-cap text-4xl text-white"></i>
-        </div>
-        <h1 class="text-3xl font-extrabold tracking-wide text-white bg-gradient-to-r from-indigo-400 to-purple-400 bg-clip-text text-transparent text-center">Welcome RankUp JEE</h1>
-        <p class="mt-2 text-sm text-slate-400 font-medium text-center">India's Ultimate EdTech Learning Platform</p>
-        
-        <div class="mt-8 w-48 h-1.5 bg-slate-800 rounded-full overflow-hidden">
-            <div id="splash-bar" class="h-full bg-indigo-500 w-full transition-all duration-1000"></div>
-        </div>
+  <!-- STUDENT LOGIN SCREEN -->
+  <div id="login-screen" class="min-h-screen flex items-center justify-center p-4 bg-slate-100 dark:bg-darkbg">
+    <div class="w-full max-w-md bg-white dark:bg-darkcard border border-slate-200 dark:border-darkborder rounded-2xl p-8 shadow-2xl">
+      <div class="w-14 h-14 mx-auto mb-4 rounded-xl bg-brand/15 flex items-center justify-center text-brand text-2xl">
+        <i class="fa-solid fa-atom"></i>
+      </div>
+      <h1 class="text-2xl font-bold text-center">The Robert Science</h1>
+      <p class="text-xs text-slate-500 dark:text-slate-400 text-center mt-1">Student Login • Class 8 to 12 &amp; JEE/NEET</p>
 
-        <button onclick="openLogin()" class="mt-6 px-6 py-2.5 bg-indigo-600/30 hover:bg-indigo-600 text-indigo-300 hover:text-white border border-indigo-500/40 rounded-xl text-xs font-bold transition shadow-lg">
-            Tap to Enter <i class="fa-solid fa-arrow-right ml-1"></i>
+      <div id="step-phone" class="mt-6 space-y-4">
+        <input id="student-name" type="text" placeholder="Enter Your Full Name" class="w-full bg-slate-100 dark:bg-darkbg border border-slate-300 dark:border-darkborder rounded-xl px-4 py-3 text-sm outline-none focus:border-brand" />
+        <div class="flex items-center bg-slate-100 dark:bg-darkbg border border-slate-300 dark:border-darkborder rounded-xl px-4 py-3 focus-within:border-brand">
+          <span class="text-slate-500 font-medium mr-2 text-sm">+91</span>
+          <input id="phone-input" type="tel" maxlength="10" placeholder="10-digit Mobile Number" class="w-full bg-transparent outline-none text-sm" />
+        </div>
+        <button onclick="sendOTP()" class="w-full py-3.5 rounded-xl bg-brand hover:bg-brandhover text-white font-semibold text-sm transition">Get OTP</button>
+      </div>
+
+      <div id="step-otp" class="mt-6 space-y-4 hidden">
+        <input id="otp-input" type="text" maxlength="4" value="1234" class="w-full text-center tracking-[0.6em] font-bold text-lg bg-slate-100 dark:bg-darkbg border border-slate-300 dark:border-darkborder rounded-xl py-3 outline-none focus:border-brand" />
+        <p class="text-xs text-center text-slate-400">Demo OTP: <b>1234</b></p>
+        <button onclick="verifyOTP()" class="w-full py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-sm transition">Verify &amp; Enter Class</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN APP -->
+  <div id="app-shell" class="hidden min-h-screen flex">
+    <div id="sidebar-backdrop" onclick="toggleSidebar()" class="fixed inset-0 bg-black/60 z-30 hidden lg:hidden"></div>
+
+    <!-- SIDEBAR -->
+    <aside id="sidebar" class="fixed lg:static inset-y-0 left-0 z-40 w-64 bg-white dark:bg-darkcard border-r border-slate-200 dark:border-darkborder flex flex-col transform -translate-x-full lg:translate-x-0 transition-transform duration-200">
+      <div class="p-4 border-b border-slate-200 dark:border-darkborder flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-lg bg-brand flex items-center justify-center text-white"><i class="fa-solid fa-atom"></i></div>
+          <div>
+            <h2 class="font-bold text-sm leading-tight">The Robert Science</h2>
+            <p class="text-[10px] uppercase text-slate-400">EdTech Platform</p>
+          </div>
+        </div>
+        <button onclick="toggleTheme()" class="w-8 h-8 rounded-full bg-slate-100 dark:bg-darkbg flex items-center justify-center text-amber-400">
+          <i id="theme-icon" class="fa-solid fa-moon text-xs"></i>
         </button>
-    </div>
+      </div>
 
-    <!-- 2. LOGIN SCREEN (Mobile Number + OTP) -->
-    <div id="login-screen" class="fixed inset-0 z-45 hidden flex items-center justify-center bg-slate-950/95 backdrop-blur-md p-4">
-        <div class="w-full max-w-md bg-slate-900 border border-slate-800 rounded-2xl p-8 shadow-2xl">
-            <div class="text-center mb-6">
-                <div class="inline-flex p-3 bg-indigo-600/20 text-indigo-400 rounded-xl mb-3">
-                    <i class="fa-solid fa-phone text-2xl"></i>
-                </div>
-                <h2 class="text-2xl font-bold text-white">Student Login</h2>
-                <p class="text-sm text-slate-400 mt-1">Enter your mobile number to continue with RankUp JEE</p>
-            </div>
-            
-            <div id="step-phone" class="space-y-4">
-                <div>
-                    <label class="block text-xs font-semibold text-slate-400 uppercase mb-2">Mobile Number</label>
-                    <div class="flex items-center bg-slate-950 border border-slate-800 rounded-xl px-4 py-3 focus-within:border-indigo-500">
-                        <span class="text-slate-400 font-medium mr-2">+91</span>
-                        <input type="tel" id="phone-input" maxlength="10" placeholder="Enter 10-digit number" class="w-full bg-transparent text-white focus:outline-none text-sm">
-                    </div>
-                </div>
-                <button onclick="sendOTP()" class="w-full py-3.5 bg-indigo-600 hover:bg-indigo-500 text-white font-semibold rounded-xl transition shadow-lg shadow-indigo-600/30">Get OTP</button>
-            </div>
+      <nav class="flex-1 overflow-y-auto p-3 space-y-2 text-xs">
+        <button onclick="switchTab('study', this)" class="nav-btn active-nav w-full flex items-center gap-3 px-3 py-2.5 rounded-lg font-medium"><i class="fa-solid fa-house w-4"></i><span>Study Dashboard</span></button>
+        <button onclick="switchTab('batches', this)" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-slate-100 dark:hover:bg-darkbg font-medium"><i class="fa-solid fa-layer-group w-4 text-indigo-400"></i><span>Batches (Class 8-12)</span></button>
+        <button onclick="switchTab('live', this)" class="nav-btn w-full flex items-center justify-between px-3 py-2.5 rounded-lg hover:bg-slate-100 dark:hover:bg-darkbg font-medium">
+          <span class="flex items-center gap-3"><i class="fa-solid fa-video w-4 text-rose-500"></i><span>Live Classes</span></span>
+          <span class="px-1.5 py-0.5 text-[9px] font-bold bg-rose-600 text-white rounded animate-pulse">LIVE</span>
+        </button>
+        <button onclick="switchTab('lectures', this)" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-slate-100 dark:hover:bg-darkbg font-medium"><i class="fa-solid fa-circle-play w-4 text-sky-400"></i><span>PW-Style Lectures &amp; PDF</span></button>
+        <button onclick="switchTab('testseries', this)" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-slate-100 dark:hover:bg-darkbg font-medium"><i class="fa-solid fa-file-pen w-4 text-emerald-400"></i><span>Test Series &amp; Quiz</span></button>
+        <button onclick="switchTab('pilab', this)" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-slate-100 dark:hover:bg-darkbg font-medium"><i class="fa-solid fa-flask w-4 text-purple-400"></i><span>Pi Science Lab</span></button>
+        <button onclick="switchTab('saarthi', this)" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-slate-100 dark:hover:bg-darkbg font-medium"><i class="fa-solid fa-robot w-4 text-amber-400"></i><span>Saarthi AI Doubt</span></button>
+        <hr class="border-slate-200 dark:border-darkborder my-2" />
+        <button onclick="switchTab('admin', this)" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-lg bg-amber-500/10 text-amber-500 font-semibold"><i class="fa-solid fa-user-shield w-4"></i><span>Teacher Admin Portal</span></button>
+      </nav>
+    </aside>
 
-            <div id="step-otp" class="space-y-4 hidden">
-                <div>
-                    <label class="block text-xs font-semibold text-slate-400 uppercase mb-2">Enter 4-Digit OTP</label>
-                    <input type="text" id="otp-input" maxlength="4" placeholder="1234" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-3 text-white text-center tracking-widest text-lg focus:outline-none focus:border-indigo-500">
-                    <p class="text-xs text-indigo-400 mt-2 text-right cursor-pointer hover:underline">Resend OTP</p>
-                </div>
-                <button onclick="verifyOTP()" class="w-full py-3.5 bg-emerald-600 hover:bg-emerald-500 text-white font-semibold rounded-xl transition shadow-lg shadow-emerald-600/30">Verify & Proceed</button>
-            </div>
+    <!-- MAIN CONTENT WRAPPER -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <header class="h-14 bg-white dark:bg-darkcard border-b border-slate-200 dark:border-darkborder px-4 flex items-center justify-between sticky top-0 z-20">
+        <div class="flex items-center gap-3">
+          <button onclick="toggleSidebar()" class="lg:hidden p-2 rounded-lg bg-slate-100 dark:bg-darkbg"><i class="fa-solid fa-bars"></i></button>
+          <h2 id="page-title" class="font-bold text-sm">Study Dashboard</h2>
         </div>
-    </div>
-
-    <!-- 3. MAIN APP LAYOUT -->
-    <div id="main-app" class="flex h-screen overflow-hidden hidden">
-        
-        <!-- SIDEBAR -->
-        <aside class="w-72 bg-slate-900 border-r border-slate-800 flex flex-col justify-between hidden md:flex z-20">
+        <div class="flex items-center gap-2 text-xs">
+          <span class="hidden sm:inline px-2.5 py-1 rounded-full bg-amber-500/10 text-amber-400 font-semibold">⚡ 2050 XP</span>
+          <span id="user-badge" class="px-3 py-1 rounded-full bg-brand/15 text-brand font-bold">Hi, Student</span>
+        </div>
+      </header>
+      <main class="p-4 lg:p-6 flex-1 overflow-y-auto space-y-6">
+                  <!-- TAB 1: STUDY DASHBOARD -->
+        <section id="tab-study" class="tab-section space-y-5">
+          <div class="bg-gradient-to-r from-brand to-indigo-700 rounded-2xl p-6 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
-                <div class="p-6 border-b border-slate-800 flex items-center justify-between">
-                    <div>
-                        <h2 class="text-lg font-black tracking-wider text-white flex items-center gap-2">
-                            <i class="fa-solid fa-graduation-cap text-indigo-500"></i> RankUp JEE
-                        </h2>
-                        <span class="text-[10px] uppercase tracking-widest text-indigo-400 font-bold">EdTech Platform</span>
-                    </div>
-                    <button onclick="toggleTheme()" class="p-2 text-slate-400 hover:text-white bg-slate-800/60 rounded-xl transition" title="Toggle Theme">
-                        <i id="theme-icon" class="fa-solid fa-moon"></i>
-                    </button>
-                </div>
-
-                <div class="p-4 space-y-6 overflow-y-auto max-h-[calc(100vh-180px)]">
-                    <div>
-                        <p class="text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-2 px-3">Learn Online</p>
-                        <nav id="sidebar-nav" class="space-y-1">
-                            <button onclick="handleNav(this, 'study')" data-title="Study" class="nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold text-white bg-indigo-600 transition shadow">
-                                <i class="fa-solid fa-book-open"></i> Study
-                            </button>
-                            <button onclick="handleNav(this, '3d-lab')" data-title="Pi Lab" class="nav-item w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-medium text-slate-300 hover:bg-slate-800/60 transition">
-                                <span class="flex items-center gap-3"><i class="fa-solid fa-square-root-variable text-indigo-400"></i> Pi Lab</span>
-                                <span class="text-[10px] bg-red-500 text-white px-1.5 py-0.5 rounded font-bold">NEW</span>
-                            </button>
-                            <button onclick="handleNav(this, 'library')" data-title="Library" class="nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium text-slate-300 hover:bg-slate-800/60 transition">
-                                <i class="fa-solid fa-book"></i> Library
-                            </button>
-                        </nav>
-                    </div>
-
-                    <div>
-                        <p class="text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-2 px-3">Study Packs</p>
-                        <nav class="space-y-1">
-                            <button onclick="handleNav(this, 'study')" data-title="Batches" class="nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium text-slate-300 hover:bg-slate-800/60 transition">
-                                <i class="fa-solid fa-tv"></i> Batches
-                            </button>
-                            <button onclick="handleNav(this, 'coming-soon')" data-title="Power Batch" class="nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium text-slate-300 hover:bg-slate-800/60 transition">
-                                <i class="fa-solid fa-bolt text-amber-400"></i> Power Batch
-                            </button>
-                            <button onclick="handleNav(this, 'coming-soon')" data-title="Test Series" class="nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium text-slate-300 hover:bg-slate-800/60 transition">
-                                <i class="fa-solid fa-file-lines"></i> Test Series
-                            </button>
-                            <button onclick="handleNav(this, 'coming-soon')" data-title="My Test" class="nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium text-slate-300 hover:bg-slate-800/60 transition">
-                                <i class="fa-solid fa-shield-halved"></i> My Test
-                            </button>
-                            <button onclick="handleNav(this, 'coming-soon')" data-title="Scholarship" class="nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium text-slate-300 hover:bg-slate-800/60 transition">
-                                <i class="fa-solid fa-graduation-cap"></i> Scholarship
-                            </button>
-                        </nav>
-                    </div>
-
-                    <div>
-                        <p class="text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-2 px-3">Offline</p>
-                        <nav class="space-y-1">
-                            <button onclick="handleNav(this, 'coming-soon')" data-title="RankUp Centres" class="nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium text-slate-300 hover:bg-slate-800/60 transition">
-                                <i class="fa-solid fa-building-columns"></i> RankUp Centres
-                            </button>
-                        </nav>
-                    </div>
-
-                    <div>
-                        <p class="text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-2 px-3">Explore RankUp</p>
-                        <nav class="space-y-1">
-                            <button onclick="handleNav(this, 'coming-soon')" data-title="RankUp Store" class="nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium text-slate-300 hover:bg-slate-800/60 transition">
-                                <i class="fa-solid fa-store"></i> RankUp Store
-                            </button>
-                            <button onclick="handleNav(this, 'coming-soon')" data-title="Career Pass" class="nav-item w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-medium text-slate-300 hover:bg-slate-800/60 transition">
-                                <span class="flex items-center gap-3"><i class="fa-solid fa-id-card"></i> Career Pass</span>
-                                <span class="text-[10px] bg-red-500 text-white px-1.5 py-0.5 rounded font-bold">NEW</span>
-                            </button>
-                            <button onclick="handleNav(this, 'coming-soon')" data-title="RankUp Books" class="nav-item w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-medium text-slate-300 hover:bg-slate-800/60 transition">
-                                <span class="flex items-center gap-3"><i class="fa-solid fa-book"></i> RankUp Books</span>
-                                <span class="text-[10px] bg-red-500 text-white px-1.5 py-0.5 rounded font-bold">NEW</span>
-                            </button>
-                            <button onclick="handleNav(this, 'coming-soon')" data-title="RankUp Talk" class="nav-item w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-medium text-slate-300 hover:bg-slate-800/60 transition">
-                                <span class="flex items-center gap-3"><i class="fa-solid fa-headphones"></i> RankUp Talk</span>
-                                <span class="text-[10px] bg-red-500 text-white px-1.5 py-0.5 rounded font-bold">NEW</span>
-                            </button>
-                            <button onclick="handleNav(this, 'coming-soon')" data-title="Saarthi" class="nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium text-slate-300 hover:bg-slate-800/60 transition">
-                                <i class="fa-solid fa-robot"></i> Saarthi
-                            </button>
-                            <button onclick="handleNav(this, 'coming-soon')" data-title="Online Degree" class="nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium text-slate-300 hover:bg-slate-800/60 transition">
-                                <i class="fa-solid fa-laptop"></i> Online Degree
-                            </button>
-                            <button onclick="handleNav(this, 'coming-soon')" data-title="RankUp IOI (College)" class="nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium text-slate-300 hover:bg-slate-800/60 transition">
-                                <span class="flex items-center gap-3"><i class="fa-solid fa-building"></i> RankUp IOI (College)</span>
-                            </button>
-                            <button onclick="handleNav(this, 'coming-soon')" data-title="Upskilling" class="nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium text-slate-300 hover:bg-slate-800/60 transition">
-                                <i class="fa-solid fa-rocket"></i> Upskilling
-                            </button>
-                        </nav>
-                    </div>
-
-                    <div>
-                        <p class="text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-2 px-3">More</p>
-                        <nav class="space-y-1">
-                            <button onclick="handleNav(this, 'coming-soon')" data-title="Refer & Earn" class="nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium text-slate-300 hover:bg-slate-800/60 transition">
-                                <i class="fa-solid fa-share-nodes"></i> Refer & Earn
-                            </button>
-                            <button onclick="handleNav(this, 'coming-soon')" data-title="Help & Support" class="nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium text-slate-300 hover:bg-slate-800/60 transition">
-                                <i class="fa-solid fa-headset"></i> Help & Support
-                            </button>
-                            <button onclick="handleNav(this, 'coming-soon')" data-title="About Us" class="nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium text-slate-300 hover:bg-slate-800/60 transition">
-                                <i class="fa-solid fa-circle-info"></i> About Us
-                            </button>
-                            <button onclick="handleNav(this, 'coming-soon')" data-title="Privacy Policy" class="nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium text-slate-300 hover:bg-slate-800/60 transition">
-                                <i class="fa-solid fa-shield-halved"></i> Privacy Policy
-                            </button>
-                            <button onclick="handleNav(this, 'coming-soon')" data-title="Teacher Admin Portal" class="nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium text-amber-400 hover:bg-slate-800/60 transition">
-                                <i class="fa-solid fa-user-gear"></i> Teacher Admin Portal
-                            </button>
-                        </nav>
-                    </div>
-                </div>
+              <span class="px-2.5 py-1 bg-white/20 rounded-full text-[10px] font-bold uppercase">Active Enrollment</span>
+              <h3 id="active-batch-banner" class="text-xl font-bold mt-2">Class 8 - Neev Foundation 2026</h3>
+              <p class="text-xs text-indigo-100 mt-1">All Live Classes, PW-Style Video Lectures, DPP &amp; PDF Notes</p>
             </div>
+            <button onclick="switchTab('batches')" class="px-4 py-2.5 bg-amber-400 text-slate-900 font-bold text-xs rounded-xl hover:bg-amber-300 transition">Explore All Batches (8-12)</button>
+          </div>
 
-            <div class="p-4 border-t border-slate-800 bg-slate-950/40 flex items-center justify-between">
-                <div class="flex items-center gap-3">
-                    <div class="w-10 h-10 rounded-full bg-indigo-600 flex items-center justify-center font-bold text-white text-sm">PA</div>
-                    <div>
-                        <h4 class="text-sm font-bold text-white leading-tight">pappu sahni</h4>
-                        <p class="text-[11px] text-emerald-400 font-medium flex items-center gap-1">
-                            <span class="w-2 h-2 rounded-full bg-emerald-500 inline-block"></span> Pro Student
-                        </p>
-                    </div>
-                </div>
-                <button onclick="location.reload()" class="text-slate-400 hover:text-red-400 transition p-2" title="Logout"><i class="fa-solid fa-right-from-bracket"></i></button>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+            <div onclick="switchTab('live')" class="cursor-pointer bg-white dark:bg-darkcard border border-slate-200 dark:border-darkborder p-4 rounded-xl hover:border-brand transition">
+              <div class="w-9 h-9 rounded-lg bg-rose-500/15 text-rose-500 flex items-center justify-center mb-3"><i class="fa-solid fa-video"></i></div>
+              <h4 class="font-bold text-sm">Live Classes</h4>
+              <p class="text-[11px] text-slate-400 mt-0.5">Join running stream</p>
             </div>
-        </aside>
-
-        <!-- MAIN CONTENT AREA -->
-        <main class="flex-1 flex flex-col h-screen overflow-y-auto">
-            
-            <header class="bg-slate-900/80 backdrop-blur border-b border-slate-800 p-4 sticky top-0 z-10 flex items-center justify-between">
-                <div class="flex items-center gap-4">
-                    <button class="md:hidden text-slate-300 text-xl"><i class="fa-solid fa-bars"></i></button>
-                    <h2 id="topbar-title" class="text-lg font-bold text-white">Study</h2>
-                </div>
-                <div class="flex items-center gap-4">
-                    <div class="hidden sm:flex items-center gap-2 bg-slate-800 px-3 py-1.5 rounded-xl text-xs font-semibold text-amber-400 border border-amber-500/20">
-                        <i class="fa-solid fa-fire text-amber-500"></i> 12-Day Streak
-                    </div>
-                    <div class="hidden sm:flex items-center gap-2 bg-slate-800 px-3 py-1.5 rounded-xl text-xs font-semibold text-indigo-400 border border-indigo-500/20">
-                        <i class="fa-solid fa-bolt text-indigo-400"></i> 2060 XP
-                    </div>
-                    <div class="flex items-center gap-2">
-                        <div class="w-8 h-8 rounded-full bg-indigo-600 text-white font-bold flex items-center justify-center text-xs">PK</div>
-                        <span class="text-sm font-semibold text-white hidden sm:inline">Hi, pappu</span>
-                    </div>
-                </div>
-            </header>
-
-            <div class="p-6 space-y-8 flex-1">
-                
-                <!-- VIEW 1: STUDY DASHBOARD & MY STUDY ZONE -->
-                <div id="view-study" class="space-y-8">
-                    <!-- Active Batch Card -->
-                    <div class="bg-gradient-to-r from-indigo-900/60 via-slate-900 to-violet-900/50 border border-indigo-500/30 rounded-3xl p-6 shadow-xl flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
-                        <div>
-                            <span class="text-xs uppercase tracking-wider font-bold text-indigo-400 bg-indigo-500/10 px-3 py-1 rounded-full border border-indigo-500/25">YOUR BATCH</span>
-                            <h1 class="text-2xl md:text-3xl font-black text-white mt-2">Lakshya JEE 2026</h1>
-                            <p class="text-sm text-slate-300 mt-1">Target JEE Advanced & Mains with India's top educators.</p>
-                        </div>
-                        <button class="px-6 py-3 bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-slate-950 font-bold rounded-2xl shadow-lg shadow-orange-500/20 transition flex items-center gap-2">
-                            <i class="fa-solid fa-crown"></i> UPGRADE PLAN
-                        </button>
-                    </div>
-
-                    <!-- Batch Offerings Grid -->
-                    <div>
-                        <h3 class="text-lg font-bold text-white mb-4">Batch Offerings</h3>
-                        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
-                            <div onclick="openVideoPlayer()" class="bg-slate-900 border border-slate-800 hover:border-indigo-500/50 rounded-2xl p-5 cursor-pointer transition group">
-                                <div class="w-10 h-10 rounded-xl bg-indigo-600/20 text-indigo-400 flex items-center justify-center mb-3 group-hover:scale-110 transition">
-                                    <i class="fa-solid fa-tv text-lg"></i>
-                                </div>
-                                <h4 class="font-bold text-white text-sm">All Classes</h4>
-                                <p class="text-xs text-slate-400 mt-1">Watch lectures & notes</p>
-                            </div>
-                            <div class="bg-slate-900 border border-slate-800 hover:border-indigo-500/50 rounded-2xl p-5 cursor-pointer transition group">
-                                <div class="w-10 h-10 rounded-xl bg-violet-600/20 text-violet-400 flex items-center justify-center mb-3 group-hover:scale-110 transition">
-                                    <i class="fa-solid fa-file-pen text-lg"></i>
-                                </div>
-                                <h4 class="font-bold text-white text-sm">All Tests</h4>
-                                <p class="text-xs text-slate-400 mt-1">Practice mock papers</p>
-                            </div>
-                            <div class="bg-slate-900 border border-slate-800 hover:border-indigo-500/50 rounded-2xl p-5 cursor-pointer transition group">
-                                <div class="w-10 h-10 rounded-xl bg-pink-600/20 text-pink-400 flex items-center justify-center mb-3 group-hover:scale-110 transition">
-                                    <i class="fa-solid fa-circle-question text-lg"></i>
-                                </div>
-                                <h4 class="font-bold text-white text-sm">My Doubts</h4>
-                                <p class="text-xs text-slate-400 mt-1">AI & teacher support</p>
-                            </div>
-                            <div class="bg-slate-900 border border-slate-800 hover:border-indigo-500/50 rounded-2xl p-5 cursor-pointer transition group">
-                                <div class="w-10 h-10 rounded-xl bg-emerald-600/20 text-emerald-400 flex items-center justify-center mb-3 group-hover:scale-110 transition">
-                                    <i class="fa-solid fa-users text-lg"></i>
-                                </div>
-                                <h4 class="font-bold text-white text-sm">Community</h4>
-                                <p class="text-xs text-slate-400 mt-1">Discuss with peers</p>
-                            </div>
-                            <div onclick="switchTab('3d-lab')" class="bg-slate-900 border border-slate-800 hover:border-indigo-500/50 rounded-2xl p-5 cursor-pointer transition group">
-                                <div class="w-10 h-10 rounded-xl bg-cyan-600/20 text-cyan-400 flex items-center justify-center mb-3 group-hover:scale-110 transition">
-                                    <i class="fa-solid fa-square-root-variable text-lg"></i>
-                                </div>
-                                <h4 class="font-bold text-white text-sm">Pi</h4>
-                                <p class="text-xs text-slate-400 mt-1">3D Science & Math Lab</p>
-                            </div>
-                            <div class="bg-slate-900 border border-slate-800 hover:border-indigo-500/50 rounded-2xl p-5 cursor-pointer transition group">
-                                <div class="w-10 h-10 rounded-xl bg-amber-600/20 text-amber-400 flex items-center justify-center mb-3 group-hover:scale-110 transition">
-                                    <i class="fa-solid fa-chart-line text-lg"></i>
-                                </div>
-                                <h4 class="font-bold text-white text-sm">Preparation Meter</h4>
-                                <p class="text-xs text-slate-400 mt-1">Track your progress</p>
-                            </div>
-                            <div class="bg-slate-900 border border-slate-800 hover:border-indigo-500/50 rounded-2xl p-5 cursor-pointer transition group">
-                                <div class="w-10 h-10 rounded-xl bg-yellow-600/20 text-yellow-400 flex items-center justify-center mb-3 group-hover:scale-110 transition">
-                                    <i class="fa-solid fa-lock text-lg"></i>
-                                </div>
-                                <h4 class="font-bold text-white text-sm">Test Pass</h4>
-                                <p class="text-xs text-slate-400 mt-1">Unlock mock tests</p>
-                            </div>
-                            <div class="bg-slate-900 border border-slate-800 hover:border-indigo-500/50 rounded-2xl p-5 cursor-pointer transition group">
-                                <div class="w-10 h-10 rounded-xl bg-indigo-600/20 text-indigo-400 flex items-center justify-center mb-3 group-hover:scale-110 transition">
-                                    <i class="fa-solid fa-robot text-lg"></i>
-                                </div>
-                                <h4 class="font-bold text-white text-sm">Saarthi</h4>
-                                <p class="text-xs text-slate-400 mt-1">Personal companion</p>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Upcoming Events Section -->
-                    <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6">
-                        <h3 class="text-lg font-bold text-white mb-4">Upcoming Events (0)</h3>
-                        <div class="bg-slate-950 border border-slate-800/80 rounded-xl p-4 flex flex-col sm:flex-row items-center justify-between gap-4">
-                            <div class="flex items-center gap-3">
-                                <div class="p-3 bg-slate-900 text-slate-400 rounded-xl"><i class="fa-solid fa-calendar-days text-lg"></i></div>
-                                <div>
-                                    <p class="text-sm font-semibold text-white">Today's live events have ended</p>
-                                    <p class="text-xs text-slate-400">Check weekly timetable for upcoming lectures</p>
-                                </div>
-                            </div>
-                            <button onclick="switchTab('schedule')" class="px-5 py-2.5 bg-indigo-600/20 hover:bg-indigo-600/30 text-indigo-400 text-xs font-bold rounded-xl transition border border-indigo-500/30 shadow">
-                                View Weekly Schedule
-                            </button>
-                        </div>
-                    </div>
-
-                    <!-- My Study Zone Section -->
-                    <div class="space-y-4 pt-4 border-t border-slate-800/80">
-                        <h2 class="text-xl font-black text-white">My Study Zone</h2>
-
-                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-                            <div onclick="openVideoPlayer()" class="bg-slate-900 border border-slate-800 hover:border-indigo-500/50 rounded-2xl p-5 cursor-pointer transition group">
-                                <div class="w-10 h-10 rounded-xl bg-indigo-600/20 text-indigo-400 flex items-center justify-center mb-3 group-hover:scale-110 transition">
-                                    <i class="fa-solid fa-tv text-lg"></i>
-                                </div>
-                                <h4 class="font-bold text-white text-base">My Batches</h4>
-                                <p class="text-xs text-slate-400 mt-1">View list of batches in which you are enrolled...</p>
-                            </div>
-
-                            <div class="bg-slate-900 border border-slate-800 hover:border-indigo-500/50 rounded-2xl p-5 cursor-pointer transition group">
-                                <div class="w-10 h-10 rounded-xl bg-violet-600/20 text-violet-400 flex items-center justify-center mb-3 group-hover:scale-110 transition">
-                                    <i class="fa-solid fa-table-cells-large text-lg"></i>
-                                </div>
-                                <h4 class="font-bold text-white text-base">Dashboard</h4>
-                                <p class="text-xs text-slate-400 mt-1">Track your progress through detailed performance...</p>
-                            </div>
-
-                            <div class="bg-slate-900 border border-slate-800 hover:border-indigo-500/50 rounded-2xl p-5 cursor-pointer transition group">
-                                <div class="w-10 h-10 rounded-xl bg-pink-600/20 text-pink-400 flex items-center justify-center mb-3 group-hover:scale-110 transition">
-                                    <i class="fa-solid fa-face-smile text-lg"></i>
-                                </div>
-                                <h4 class="font-bold text-white text-base">Saarthi</h4>
-                                <p class="text-xs text-slate-400 mt-1">Your 1:1 Personal Learning Companion</p>
-                            </div>
-
-                            <div onclick="switchTab('library')" class="bg-slate-900 border border-slate-800 hover:border-indigo-500/50 rounded-2xl p-5 cursor-pointer transition group">
-                                <div class="w-10 h-10 rounded-xl bg-amber-600/20 text-amber-400 flex items-center justify-center mb-3 group-hover:scale-110 transition">
-                                    <i class="fa-solid fa-book text-lg"></i>
-                                </div>
-                                <h4 class="font-bold text-white text-base">Library</h4>
-                                <p class="text-xs text-slate-400 mt-1">Access all your free material here</p>
-                            </div>
-
-                            <div class="bg-slate-900 border border-slate-800 hover:border-indigo-500/50 rounded-2xl p-5 cursor-pointer transition group">
-                                <div class="w-10 h-10 rounded-xl bg-emerald-600/20 text-emerald-400 flex items-center justify-center mb-3 group-hover:scale-110 transition">
-                                    <i class="fa-solid fa-clock-rotate-left text-lg"></i>
-                                </div>
-                                <h4 class="font-bold text-white text-base">My History</h4>
-                                <p class="text-xs text-slate-400 mt-1">View your recent learning here</p>
-                            </div>
-
-                            <div class="bg-slate-900 border border-slate-800 hover:border-indigo-500/50 rounded-2xl p-5 cursor-pointer transition group">
-                                <div class="w-10 h-10 rounded-xl bg-purple-600/20 text-purple-400 flex items-center justify-center mb-3 group-hover:scale-110 transition">
-                                    <i class="fa-solid fa-bookmark text-lg"></i>
-                                </div>
-                                <h4 class="font-bold text-white text-base">Bookmarks</h4>
-                                <p class="text-xs text-slate-400 mt-1">View the list of your saved questions</p>
-                            </div>
-
-                            <div class="bg-slate-900 border border-slate-800 hover:border-indigo-500/50 rounded-2xl p-5 cursor-pointer transition group">
-                                <div class="w-10 h-10 rounded-xl bg-red-600/20 text-red-400 flex items-center justify-center mb-3 group-hover:scale-110 transition">
-                                    <i class="fa-solid fa-shield-halved text-lg"></i>
-                                </div>
-                                <h4 class="font-bold text-white text-base">Battlegrounds</h4>
-                                <p class="text-xs text-slate-400 mt-1">View all your live battlegrounds here</p>
-                            </div>
-
-                            <div class="bg-slate-900 border border-slate-800 hover:border-indigo-500/50 rounded-2xl p-5 cursor-pointer transition group">
-                                <div class="w-10 h-10 rounded-xl bg-blue-600/20 text-blue-400 flex items-center justify-center mb-3 group-hover:scale-110 transition">
-                                    <i class="fa-solid fa-file-pdf text-lg"></i>
-                                </div>
-                                <h4 class="font-bold text-white text-base">PDF Bank</h4>
-                                <p class="text-xs text-slate-400 mt-1">Download your Study PDFs from here</p>
-                            </div>
-
-                            <div class="bg-slate-900 border border-slate-800 hover:border-indigo-500/50 rounded-2xl p-5 cursor-pointer transition group">
-                                <div class="w-10 h-10 rounded-xl bg-teal-600/20 text-teal-400 flex items-center justify-center mb-3 group-hover:scale-110 transition">
-                                    <i class="fa-solid fa-star text-lg"></i>
-                                </div>
-                                <h4 class="font-bold text-white text-base">Rank Predictor</h4>
-                                <p class="text-xs text-slate-400 mt-1">Check your JEE Main Rank</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- VIEW 2: 3D LAB (Pi Lab) -->
-                <div id="view-3d-lab" class="space-y-6 hidden">
-                    <div class="bg-gradient-to-r from-cyan-950 to-slate-900 border border-cyan-500/30 rounded-3xl p-6">
-                        <h2 class="text-2xl font-black text-white">Pi — Interactive 3D Science Lab</h2>
-                        <p class="text-sm text-slate-300 mt-1">Visualize complex concepts across Physics, Chemistry, Biology & Mathematics in 3D.</p>
-                    </div>
-                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-                        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5 text-center">
-                            <div class="w-12 h-12 bg-indigo-600/20 text-indigo-400 rounded-2xl flex items-center justify-center mx-auto mb-3 text-xl"><i class="fa-solid fa-rocket"></i></div>
-                            <h4 class="font-bold text-white">Projectile Motion</h4>
-                            <p class="text-xs text-slate-400 mt-1">Physics 3D Simulation</p>
-                            <button onclick="alert('Launching 3D Projectile Simulation...')" class="mt-4 w-full py-2 bg-indigo-600 hover:bg-indigo-500 text-white rounded-xl text-xs font-bold transition">Launch 3D Lab</button>
-                        </div>
-                        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5 text-center">
-                            <div class="w-12 h-12 bg-emerald-600/20 text-emerald-400 rounded-2xl flex items-center justify-center mx-auto mb-3 text-xl"><i class="fa-solid fa-flask"></i></div>
-                            <h4 class="font-bold text-white">Atomic Structure</h4>
-                            <p class="text-xs text-slate-400 mt-1">Chemistry 3D Simulation</p>
-                            <button onclick="alert('Launching 3D Chemistry Orbital Simulation...')" class="mt-4 w-full py-2 bg-emerald-600 hover:bg-emerald-500 text-white rounded-xl text-xs font-bold transition">Launch 3D Lab</button>
-                        </div>
-                        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5 text-center">
-                            <div class="w-12 h-12 bg-pink-600/20 text-pink-400 rounded-2xl flex items-center justify-center mx-auto mb-3 text-xl"><i class="fa-solid fa-dna"></i></div>
-                            <h4 class="font-bold text-white">DNA Double Helix</h4>
-                            <p class="text-xs text-slate-400 mt-1">Biology 3D Simulation</p>
-                            <button onclick="alert('Launching 3D Biology DNA Simulation...')" class="mt-4 w-full py-2 bg-pink-600 hover:bg-pink-500 text-white rounded-xl text-xs font-bold transition">Launch 3D Lab</button>
-                        </div>
-                        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5 text-center">
-                            <div class="w-12 h-12 bg-amber-600/20 text-amber-400 rounded-2xl flex items-center justify-center mx-auto mb-3 text-xl"><i class="fa-solid fa-shapes"></i></div>
-                            <h4 class="font-bold text-white">Vector 3D Geometry</h4>
-                            <p class="text-xs text-slate-400 mt-1">Mathematics 3D Simulation</p>
-                            <button onclick="alert('Launching 3D Vector Space Simulation...')" class="mt-4 w-full py-2 bg-amber-600 hover:bg-amber-500 text-white rounded-xl text-xs font-bold transition">Launch 3D Lab</button>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- VIEW 3: LIBRARY -->
-                <div id="view-library" class="space-y-6 hidden">
-                    <div class="bg-slate-900 border border-slate-800 rounded-3xl p-6">
-                        <h2 class="text-2xl font-black text-white">Study Library & Resources</h2>
-                        <p class="text-sm text-slate-400 mt-1">Access all free material, previous year papers, and formula books.</p>
-                    </div>
-                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5">
-                            <i class="fa-solid fa-file-pdf text-2xl text-red-400 mb-2"></i>
-                            <h4 class="font-bold text-white">JEE Main Formula Handbook</h4>
-                            <p class="text-xs text-slate-400 mt-1">Physics, Chemistry & Math</p>
-                        </div>
-                        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5">
-                            <i class="fa-solid fa-file-pdf text-2xl text-indigo-400 mb-2"></i>
-                            <h4 class="font-bold text-white">PYQ Paper Collection (2019-2025)</h4>
-                            <p class="text-xs text-slate-400 mt-1">With detailed solutions</p>
-                        </div>
-                        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5">
-                            <i class="fa-solid fa-file-pdf text-2xl text-emerald-400 mb-2"></i>
-                            <h4 class="font-bold text-white">Short Notes & Mind Maps</h4>
-                            <p class="text-xs text-slate-400 mt-1">Quick revision guides</p>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- VIEW 4: VIDEO LECTURE ROOM (With Polls & Thumbs Up/Down Feedback) -->
-                <div id="view-video" class="space-y-6 hidden">
-                    <button onclick="switchTab('study')" class="px-4 py-2 bg-slate-900 hover:bg-slate-800 text-slate-300 rounded-xl text-xs font-bold transition border border-slate-800 flex items-center gap-2">
-                        <i class="fa-solid fa-arrow-left"></i> Back to Dashboard
-                    </button>
-
-                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-                        <div class="lg:col-span-2 space-y-4">
-                            <!-- Video Container with Fullscreen & Download -->
-                            <div id="video-container" ondblclick="toggleFullscreen()" class="relative bg-black rounded-3xl overflow-hidden aspect-video border border-slate-800 flex items-center justify-center group shadow-2xl cursor-pointer">
-                                <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-slate-950/40 pointer-events-none"></div>
-                                <div class="text-center pointer-events-none">
-                                    <div class="w-16 h-16 bg-indigo-600 text-white rounded-full flex items-center justify-center mx-auto shadow-lg shadow-indigo-600/50 mb-3 pointer-events-auto cursor-pointer hover:scale-105 transition">
-                                        <i id="play-pause-icon" class="fa-solid fa-play text-xl ml-1"></i>
-                                    </div>
-                                    <h3 id="current-lecture-name" class="text-white font-bold text-base">Electrostatics - Lec 01 (Electric Charges & Fields)</h3>
-                                </div>
-
-                                <!-- Top Right: Download Button -->
-                                <div class="absolute top-4 right-4 z-30">
-                                    <button onclick="alert('Downloading lecture and PDF to offline storage...')" class="mobile-download-show pc-only-hide px-3 py-2 bg-slate-900/90 backdrop-blur text-white text-xs font-semibold rounded-xl items-center gap-2 border border-slate-700 shadow">
-                                        <i class="fa-solid fa-download text-indigo-400"></i> Download
-                                    </button>
-                                </div>
-
-                                <!-- Bottom Right: Fullscreen Button -->
-                                <div class="absolute bottom-4 right-4 z-30">
-                                    <button onclick="event.stopPropagation(); toggleFullscreen();" class="w-10 h-10 bg-slate-900/90 hover:bg-indigo-600 text-white rounded-xl backdrop-blur border border-slate-700 shadow flex items-center justify-center transition" title="Toggle Fullscreen">
-                                        <i id="fullscreen-icon" class="fa-solid fa-expand text-sm"></i>
-                                    </button>
-                                </div>
-                            </div>
-
-                            <!-- Video Controls Bar -->
-                            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-4">
-                                <div class="flex items-center gap-3">
-                                    <button onclick="togglePlay()" class="p-2.5 bg-indigo-600 text-white rounded-xl hover:bg-indigo-500 transition"><i id="ctrl-play-icon" class="fa-solid fa-pause"></i></button>
-                                    <button onclick="skipTime(-10)" class="p-2.5 bg-slate-800 text-slate-300 rounded-xl hover:bg-slate-700 transition" title="Rewind 10s"><i class="fa-solid fa-rotate-left text-xs"></i> 10s</button>
-                                    <button onclick="skipTime(10)" class="p-2.5 bg-slate-800 text-slate-300 rounded-xl hover:bg-slate-700 transition" title="Forward 10s">10s <i class="fa-solid fa-rotate-right text-xs"></i></button>
-                                </div>
-                                <div class="flex items-center gap-4">
-                                    <div class="flex items-center gap-2">
-                                        <label class="text-xs text-slate-400 font-semibold">Quality:</label>
-                                        <select id="quality-select" onchange="changeQuality()" class="bg-slate-950 border border-slate-800 text-white text-xs rounded-xl px-3 py-2 focus:outline-none">
-                                            <option value="360p">360p</option>
-                                            <option value="480p">480p</option>
-                                            <option value="720p" selected>720p HD</option>
-                                            <option value="1080p">1080p FHD</option>
-                                        </select>
-                                    </div>
-                                    <div class="flex items-center gap-2">
-                                        <label class="text-xs text-slate-400 font-semibold">Speed:</label>
-                                        <select id="speed-select" onchange="changeSpeed()" class="bg-slate-950 border border-slate-800 text-white text-xs rounded-xl px-3 py-2 focus:outline-none">
-                                            <option value="0.5">0.5x</option>
-                                            <option value="1" selected>1.0x</option>
-                                            <option value="1.25">1.25x</option>
-                                            <option value="1.5">1.5x</option>
-                                            <option value="2">2.0x</option>
-                                        </select>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <!-- Thumbs Up / Thumbs Down Feedback Section -->
-                            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 flex items-center justify-between">
-                                <div class="flex items-center gap-2 text-xs font-semibold text-slate-300">
-                                    <i class="fa-solid fa-circle-question text-indigo-400"></i> Did you understand this concept?
-                                </div>
-                                <div class="flex items-center gap-3">
-                                    <button onclick="submitFeedback('up')" id="btn-thumbs-up" class="px-4 py-2 bg-slate-800 hover:bg-emerald-600/20 text-slate-300 hover:text-emerald-400 rounded-xl text-xs font-bold transition border border-slate-700 flex items-center gap-2">
-                                        <i class="fa-solid fa-thumbs-up"></i> <span id="count-up">1420</span>
-                                    </button>
-                                    <button onclick="submitFeedback('down')" id="btn-thumbs-down" class="px-4 py-2 bg-slate-800 hover:bg-red-600/20 text-slate-300 hover:text-red-400 rounded-xl text-xs font-bold transition border border-slate-700 flex items-center gap-2">
-                                        <i class="fa-solid fa-thumbs-down"></i> <span id="count-down">18</span>
-                                    </button>
-                                </div>
-                            </div>
-
-                            <!-- Class Notes & PDF Download Hub -->
-                            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5 flex items-center justify-between">
-                                <div class="flex items-center gap-4">
-                                    <div class="p-3 bg-red-500/10 text-red-400 rounded-xl"><i class="fa-solid fa-file-pdf text-xl"></i></div>
-                                    <div>
-                                        <h4 class="font-bold text-white text-sm">Class Notes & Short Notes (PDF)</h4>
-                                        <p class="text-xs text-slate-400">Handwritten DPP & Lecture Notes</p>
-                                    </div>
-                                </div>
-                                <button onclick="alert('Downloading Class Notes PDF...')" class="px-4 py-2 bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold rounded-xl transition">Download PDF</button>
-                            </div>
-                        </div>
-
-                        <!-- Right Column: 4-Option Poll & AI Doubt Assistant & Comments -->
-                        <div class="space-y-6">
-                            <!-- 4-Option Numerical Poll Section -->
-                            <div class="bg-slate-900 border border-slate-800 rounded-3xl p-5 space-y-3">
-                                <div class="flex items-center justify-between pb-2 border-b border-slate-800">
-                                    <span class="text-xs font-bold bg-amber-500/20 text-amber-400 px-2 py-0.5 rounded border border-amber-500/30">LIVE POLL</span>
-                                    <span class="text-[11px] text-slate-400">Q.1 / 1</span>
-                                </div>
-                                <p class="text-xs font-bold text-white leading-relaxed">What is the electric field intensity due to an infinite line charge at distance r?</p>
-                                <div id="poll-options" class="space-y-2">
-                                    <button onclick="answerPoll('A', false)" class="poll-btn w-full text-left p-2.5 bg-slate-950 hover:bg-indigo-600/20 border border-slate-800 rounded-xl text-xs font-medium text-slate-300 transition flex items-center justify-between">
-                                        <span>A) $\lambda / 2\pi\varepsilon_0 r$</span>
-                                        <span class="poll-result text-emerald-400 hidden"><i class="fa-solid fa-check"></i> Correct</span>
-                                    </button>
-                                    <button onclick="answerPoll('B', true)" class="poll-btn w-full text-left p-2.5 bg-slate-950 hover:bg-indigo-600/20 border border-slate-800 rounded-xl text-xs font-medium text-slate-300 transition flex items-center justify-between">
-                                        <span>B) $\lambda / 4\pi\varepsilon_0 r$</span>
-                                        <span class="poll-result text-emerald-400 hidden"><i class="fa-solid fa-check"></i> Correct</span>
-                                    </button>
-                                    <button onclick="answerPoll('C', false)" class="poll-btn w-full text-left p-2.5 bg-slate-950 hover:bg-indigo-600/20 border border-slate-800 rounded-xl text-xs font-medium text-slate-300 transition flex items-center justify-between">
-                                        <span>C) $\lambda / \pi\varepsilon_0 r$</span>
-                                        <span class="poll-result text-emerald-400 hidden"><i class="fa-solid fa-check"></i> Correct</span>
-                                    </button>
-                                    <button onclick="answerPoll('D', false)" class="poll-btn w-full text-left p-2.5 bg-slate-950 border border-slate-800 rounded-xl text-xs font-medium text-slate-300 transition flex items-center justify-between">
-                                        <span>D) Zero</span>
-                                        <span class="poll-result text-emerald-400 hidden"><i class="fa-solid fa-check"></i> Correct</span>
-                                    </button>
-                                </div>
-                                <p id="poll-feedback" class="text-[11px] font-semibold text-center mt-1 text-slate-400">Click an option to submit your answer.</p>
-                            </div>
-
-                            <!-- 24/7 AI Doubt Assistant -->
-                            <div class="bg-slate-900 border border-slate-800 rounded-3xl p-5 flex flex-col h-[240px]">
-                                <div class="flex items-center gap-2 pb-3 border-b border-slate-800">
-                                    <i class="fa-solid fa-robot text-indigo-400"></i>
-                                    <h4 class="font-bold text-white text-sm">24/7 AI Doubt Assistant</h4>
-                                </div>
-                                <div id="ai-chat-box" class="flex-1 overflow-y-auto py-3 space-y-3 text-xs">
-                                    <div class="bg-slate-950 p-3 rounded-2xl border border-slate-800 text-slate-300">
-                                        <p class="font-semibold text-indigo-400 mb-1">RankUp AI Bot:</p>
-                                        Hello Pappu! Ask any doubt related to this lecture and get instant solutions.
-                                    </div>
-                                </div>
-                                <div class="flex gap-2 pt-2 border-t border-slate-800">
-                                    <input type="text" id="ai-input" placeholder="Type your doubt..." class="flex-1 bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-indigo-500">
-                                    <button onclick="askAI()" class="px-4 py-2 bg-indigo-600 hover:bg-indigo-500 text-white rounded-xl text-xs font-bold transition"><i class="fa-solid fa-paper-plane"></i></button>
-                                </div>
-                            </div>
-
-                            <!-- Lecture Comments -->
-                            <div class="bg-slate-900 border border-slate-800 rounded-3xl p-5 flex flex-col h-[240px]">
-                                <h4 class="font-bold text-white text-sm mb-3">Lecture Comments</h4>
-                                <div id="comments-box" class="flex-1 overflow-y-auto space-y-3 text-xs mb-3">
-                                    <div class="bg-slate-950 p-2.5 rounded-xl border border-slate-800">
-                                        <span class="font-bold text-indigo-400">Aman Kumar:</span> Sir, derivation is crystal clear!
-                                    </div>
-                                    <div class="bg-slate-950 p-2.5 rounded-xl border border-slate-800">
-                                        <span class="font-bold text-indigo-400">Priya Sharma:</span> Thank you for explaining numericals easily.
-                                    </div>
-                                </div>
-                                <div class="flex gap-2 pt-2 border-t border-slate-800">
-                                    <input type="text" id="comment-input" placeholder="Add a comment..." class="flex-1 bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-indigo-500">
-                                    <button onclick="addComment()" class="px-4 py-2 bg-indigo-600 hover:bg-indigo-500 text-white rounded-xl text-xs font-bold transition"><i class="fa-solid fa-comment"></i></button>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- VIEW 5: WEEKLY SCHEDULE -->
-                <div id="view-schedule" class="space-y-6 hidden">
-                    <div class="bg-slate-900 border border-slate-800 rounded-3xl p-6">
-                        <h2 class="text-2xl font-black text-white">Weekly Schedule (Lakshya JEE 2026)</h2>
-                        <p class="text-sm text-slate-400 mt-1">Complete timetable of upcoming live and recorded sessions.</p>
-                    </div>
-                    <div class="space-y-3">
-                        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 flex items-center justify-between">
-                            <div>
-                                <span class="text-[10px] bg-indigo-600/20 text-indigo-400 font-bold px-2 py-0.5 rounded">Monday</span>
-                                <h4 class="font-bold text-white text-sm mt-1">Physics: Electrostatics Part 2</h4>
-                                <p class="text-xs text-slate-400">05:00 PM - 06:30 PM</p>
-                            </div>
-                            <span class="text-xs text-emerald-400 font-semibold"><i class="fa-solid fa-circle text-[8px] mr-1"></i> Scheduled</span>
-                        </div>
-                        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 flex items-center justify-between">
-                            <div>
-                                <span class="text-[10px] bg-indigo-600/20 text-indigo-400 font-bold px-2 py-0.5 rounded">Tuesday</span>
-                                <h4 class="font-bold text-white text-sm mt-1">Mathematics: Matrices & Determinants</h4>
-                                <p class="text-xs text-slate-400">07:00 PM - 08:30 PM</p>
-                            </div>
-                            <span class="text-xs text-emerald-400 font-semibold"><i class="fa-solid fa-circle text-[8px] mr-1"></i> Scheduled</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- VIEW 6: COMING SOON -->
-                <div id="view-coming-soon" class="space-y-6 hidden text-center py-20">
-                    <div class="w-20 h-20 bg-indigo-600/20 text-indigo-400 rounded-3xl flex items-center justify-center mx-auto text-3xl mb-4">
-                        <i class="fa-solid fa-rocket"></i>
-                    </div>
-                    <h2 id="coming-soon-title" class="text-2xl font-black text-white">Section Loading...</h2>
-                    <p class="text-sm text-slate-400">This feature is currently being loaded for RankUp JEE students.</p>
-                    <button onclick="switchTab('study')" class="px-6 py-2.5 bg-indigo-600 text-white rounded-xl text-xs font-bold transition shadow">Back to Dashboard</button>
-                </div>
-
+            <div onclick="switchTab('lectures')" class="cursor-pointer bg-white dark:bg-darkcard border border-slate-200 dark:border-darkborder p-4 rounded-xl hover:border-brand transition">
+              <div class="w-9 h-9 rounded-lg bg-sky-500/15 text-sky-400 flex items-center justify-center mb-3"><i class="fa-solid fa-play"></i></div>
+              <h4 class="font-bold text-sm">All Lectures</h4>
+              <p class="text-[11px] text-slate-400 mt-0.5">Video + PDF Notes</p>
             </div>
+            <div onclick="switchTab('testseries')" class="cursor-pointer bg-white dark:bg-darkcard border border-slate-200 dark:border-darkborder p-4 rounded-xl hover:border-brand transition">
+              <div class="w-9 h-9 rounded-lg bg-emerald-500/15 text-emerald-400 flex items-center justify-center mb-3"><i class="fa-solid fa-file-lines"></i></div>
+              <h4 class="font-bold text-sm">Test Series</h4>
+              <p class="text-[11px] text-slate-400 mt-0.5">Practice mock tests</p>
+            </div>
+            <div onclick="switchTab('saarthi')" class="cursor-pointer bg-white dark:bg-darkcard border border-slate-200 dark:border-darkborder p-4 rounded-xl hover:border-brand transition">
+              <div class="w-9 h-9 rounded-lg bg-amber-500/15 text-amber-400 flex items-center justify-center mb-3"><i class="fa-solid fa-robot"></i></div>
+              <h4 class="font-bold text-sm">Saarthi AI</h4>
+              <p class="text-[11px] text-slate-400 mt-0.5">Instant doubt solver</p>
+            </div>
+          </div>
+        </section>
 
-            <!-- Footer Slogan -->
-            <footer class="py-6 text-center border-t border-slate-800 text-xs text-slate-400 space-y-1 bg-slate-950">
-                <p class="font-medium text-slate-300">Padhlo chahe kahi se Manzil milegi yahi se! ❤️</p>
-                <p class="text-[11px] text-slate-500">From RankUp JEE</p>
-            </footer>
-        </main>
+        <!-- TAB 2: BATCHES (CLASS 8 TO 12 - FREE & UPI) -->
+        <section id="tab-batches" class="tab-section hidden space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="font-bold text-base">Select Your Batch (Class 8 to 12)</h3>
+            <span class="text-xs text-emerald-400 font-semibold">Instant Activation via Free / UPI</span>
+          </div>
+          <div id="batch-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+        </section>
+
+        <!-- TAB 3: LIVE CLASSES -->
+        <section id="tab-live" class="tab-section hidden space-y-4">
+          <div class="bg-white dark:bg-darkcard border border-slate-200 dark:border-darkborder rounded-2xl overflow-hidden">
+            <div class="aspect-video bg-black relative">
+              <iframe id="live-frame" class="w-full h-full" src="https://youtube.com" title="TRS Live Class" frameborder="0" allowfullscreen></iframe>
+            </div>
+            <div class="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <div class="flex items-center gap-2">
+                  <span class="px-2 py-0.5 bg-rose-600 text-white text-[10px] font-bold rounded">LIVE NOW</span>
+                  <span class="text-xs text-slate-400">Physics • Electrostatics L-04</span>
+                </div>
+                <h3 id="live-title" class="font-bold text-base mt-1">The Robert Science - Live Interactive Class</h3>
+              </div>
+              <div class="flex gap-2">
+                <input id="custom-live-url" type="text" placeholder="Paste YouTube Live Link..." class="bg-slate-100 dark:bg-darkbg border border-slate-300 dark:border-darkborder rounded-lg px-3 py-2 text-xs outline-none" />
+                <button onclick="updateLiveStream()" class="px-3 py-2 bg-brand text-white text-xs font-semibold rounded-lg">Play</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 4: PW-STYLE LECTURES & PDF NOTES -->
+        <section id="tab-lectures" class="tab-section hidden space-y-4">
+          <div class="flex flex-wrap gap-2">
+            <button onclick="filterLectures('All')" class="px-3 py-1.5 rounded-lg bg-brand text-white text-xs font-semibold">All Subjects</button>
+            <button onclick="filterLectures('Physics')" class="px-3 py-1.5 rounded-lg bg-white dark:bg-darkcard border border-slate-200 dark:border-darkborder text-xs">Physics</button>
+            <button onclick="filterLectures('Chemistry')" class="px-3 py-1.5 rounded-lg bg-white dark:bg-darkcard border border-slate-200 dark:border-darkborder text-xs">Chemistry</button>
+            <button onclick="filterLectures('Maths')" class="px-3 py-1.5 rounded-lg bg-white dark:bg-darkcard border border-slate-200 dark:border-darkborder text-xs">Maths</button>
+            <button onclick="filterLectures('Biology')" class="px-3 py-1.5 rounded-lg bg-white dark:bg-darkcard border border-slate-200 dark:border-darkborder text-xs">Biology</button>
+          </div>
+          <div id="lecture-list" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+        </section>
+
+        <!-- TAB 5: TEST SERIES -->
+        <section id="tab-testseries" class="tab-section hidden space-y-4">
+          <div class="bg-white dark:bg-darkcard border border-slate-200 dark:border-darkborder p-5 rounded-2xl space-y-4">
+            <h3 class="font-bold text-base">Quick Practice Quiz (Class 8-12 Science)</h3>
+            <p class="text-sm font-medium">Q1. What is the SI unit of Electric Charge?</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+              <button onclick="checkQuiz(this, false)" class="p-3 text-left rounded-xl border border-slate-200 dark:border-darkborder hover:border-brand">A) Ampere</button>
+              <button onclick="checkQuiz(this, true)" class="p-3 text-left rounded-xl border border-slate-200 dark:border-darkborder hover:border-brand">B) Coulomb</button>
+              <button onclick="checkQuiz(this, false)" class="p-3 text-left rounded-xl border border-slate-200 dark:border-darkborder hover:border-brand">C) Volt</button>
+              <button onclick="checkQuiz(this, false)" class="p-3 text-left rounded-xl border border-slate-200 dark:border-darkborder hover:border-brand">D) Ohm</button>
+            </div>
+            <p id="quiz-feedback" class="text-xs font-bold"></p>
+          </div>
+        </section>
+
+        <!-- TAB 6: PI LAB -->
+        <section id="tab-pilab" class="tab-section hidden grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="bg-white dark:bg-darkcard border border-slate-200 dark:border-darkborder p-5 rounded-2xl">
+            <h4 class="font-bold text-sm">Projectile Motion Simulator</h4>
+            <p class="text-xs text-slate-400 mt-1">Interactive Physics 3D Visualization</p>
+            <button onclick="alert('Launching Projectile Motion 3D Lab...')" class="mt-4 w-full py-2 bg-brand text-white text-xs font-semibold rounded-lg">Launch Lab</button>
+          </div>
+          <div class="bg-white dark:bg-darkcard border border-slate-200 dark:border-darkborder p-5 rounded-2xl">
+            <h4 class="font-bold text-sm">Atomic Structure 3D</h4>
+            <p class="text-xs text-slate-400 mt-1">Chemistry Orbitals &amp; Electron Shells</p>
+            <button onclick="alert('Launching Atomic Structure 3D Lab...')" class="mt-4 w-full py-2 bg-emerald-600 text-white text-xs font-semibold rounded-lg">Launch Lab</button>
+          </div>
+        </section>
+
+        <!-- TAB 7: SAARTHI AI -->
+        <section id="tab-saarthi" class="tab-section hidden bg-white dark:bg-darkcard border border-slate-200 dark:border-darkborder p-5 rounded-2xl space-y-3">
+          <h3 class="font-bold text-base">Saarthi AI Doubt Mentor</h3>
+          <div id="ai-chat-box" class="h-48 overflow-y-auto p-3 rounded-xl bg-slate-100 dark:bg-darkbg text-xs space-y-2">
+            <p class="text-brand font-semibold">Saarthi AI: Namaste! Ask any Physics, Chemistry, Maths or Biology doubt.</p>
+          </div>
+          <div class="flex gap-2">
+            <input id="ai-question" type="text" placeholder="Type your science question..." class="flex-1 bg-slate-100 dark:bg-darkbg border border-slate-300 dark:border-darkborder rounded-xl px-3 py-2.5 text-xs outline-none" />
+            <button onclick="askSaarthi()" class="px-4 py-2.5 bg-brand text-white text-xs font-semibold rounded-xl">Ask</button>
+          </div>
+        </section>
+
+        <!-- TAB 8: TEACHER ADMIN PORTAL -->
+        <section id="tab-admin" class="tab-section hidden bg-white dark:bg-darkcard border border-slate-200 dark:border-darkborder p-5 rounded-2xl space-y-4">
+          <h3 class="font-bold text-base text-amber-500">Teacher Admin Portal - Add New PW-Style Lecture</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                          <input id="adm-title" type="text" placeholder="Lecture Title (e.g., L-01 Laws of Motion)" class="bg-slate-100 dark:bg-darkbg border border-slate-300 dark:border-darkborder rounded-xl px-3 py-2.5 outline-none" />
+            <select id="adm-subject" class="bg-slate-100 dark:bg-darkbg border border-slate-300 dark:border-darkborder rounded-xl px-3 py-2.5 outline-none">
+              <option value="Physics">Physics</option>
+              <option value="Chemistry">Chemistry</option>
+              <option value="Maths">Maths</option>
+              <option value="Biology">Biology</option>
+            </select>
+            <input id="adm-batch" type="text" placeholder="Batch (e.g., Class 11 - Arjuna)" class="bg-slate-100 dark:bg-darkbg border border-slate-300 dark:border-darkborder rounded-xl px-3 py-2.5 outline-none" />
+            <input id="adm-video" type="text" placeholder="YouTube Video Link" class="bg-slate-100 dark:bg-darkbg border border-slate-300 dark:border-darkborder rounded-xl px-3 py-2.5 outline-none" />
+            <input id="adm-pdf" type="text" placeholder="Google Drive PDF Notes Link" class="sm:col-span-2 bg-slate-100 dark:bg-darkbg border border-slate-300 dark:border-darkborder rounded-xl px-3 py-2.5 outline-none" />
+          </div>
+          <button onclick="addNewLecture()" class="px-5 py-3 bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs rounded-xl transition">+ Publish Lecture &amp; PDF</button>
+        </section>
+
+      </main>
     </div>
+  </div>
 
-    <!-- JAVASCRIPT LOGIC -->
-    <script>
-        function openLogin() {
-            const splash = document.getElementById('splash-screen');
-            splash.style.opacity = '0';
-            setTimeout(() => {
-                splash.style.display = 'none';
-                document.getElementById('login-screen').classList.remove('hidden');
-            }, 300);
-        }
+  <!-- UPI PURCHASE MODAL -->
+  <div id="upi-modal" class="fixed inset-0 bg-black/75 z-50 hidden flex items-center justify-center p-4">
+    <div class="w-full max-w-sm bg-white dark:bg-darkcard border border-slate-200 dark:border-darkborder rounded-2xl p-6 space-y-4">
+      <div class="flex justify-between items-center">
+        <h3 class="font-bold text-base">UPI Batch Enrollment</h3>
+        <button onclick="closeUpiModal()" class="text-slate-400 hover:text-white"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="p-3 rounded-xl bg-brand/10 border border-brand/30 text-xs">
+        <p class="text-slate-400">Selected Batch:</p>
+        <p id="modal-batch-name" class="font-bold text-sm text-brand mt-0.5">Class 10 - Udaan</p>
+        <p id="modal-batch-price" class="font-bold text-emerald-400 mt-1">₹499</p>
+      </div>
+      <div class="text-center space-y-2 text-xs">
+        <p class="text-slate-400">Pay via GPay / PhonePe / Paytm UPI ID:</p>
+        <p class="font-mono font-bold text-sm bg-slate-100 dark:bg-darkbg py-2 rounded-lg select-all">robertscience@upi</p>
+        <a id="upi-deep-link" href="#" class="block w-full py-2.5 rounded-xl bg-indigo-600 text-white font-semibold">Open UPI App to Pay</a>
+      </div>
+      <input id="utr-input" type="text" placeholder="Enter 12-digit UPI Ref / UTR Number" class="w-full bg-slate-100 dark:bg-darkbg border border-slate-300 dark:border-darkborder rounded-xl px-3 py-2.5 text-xs outline-none" />
+      <button onclick="confirmUpiPurchase()" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs">Verify Payment &amp; Unlock Batch</button>
+    </div>
+  </div>
 
-        window.addEventListener('load', () => {
-            setTimeout(() => {
-                const splash = document.getElementById('splash-screen');
-                if(splash && splash.style.display !== 'none') {
-                    openLogin();
-                }
-            }, 1200);
-        });
+  <!-- LECTURE VIDEO PLAYER MODAL -->
+  <div id="player-modal" class="fixed inset-0 bg-black/80 z-50 hidden flex items-center justify-center p-4">
+    <div class="w-full max-w-2xl bg-white dark:bg-darkcard rounded-2xl overflow-hidden border border-slate-200 dark:border-darkborder">
+      <div class="p-3 border-b border-slate-200 dark:border-darkborder flex justify-between items-center">
+        <h4 id="player-title" class="font-bold text-sm">Lecture Player</h4>
+        <button onclick="closePlayer()" class="px-2.5 py-1 rounded bg-rose-600 text-white text-xs">Close</button>
+      </div>
+      <div class="aspect-video bg-black">
+        <iframe id="player-iframe" class="w-full h-full" src="" frameborder="0" allowfullscreen></iframe>
+      </div>
+    </div>
+  </div>
 
-        // OTP Simulation
-        function sendOTP() {
-            const phone = document.getElementById('phone-input').value;
-            if(phone.length < 10) {
-                alert('Please enter a valid 10-digit mobile number');
-                return;
+  <script>
+    const batches = [
+      { id: 'c8', cls: 'Class 8', name: 'Neev Foundation 2026', type: 'FREE', price: 0, desc: 'Complete NCERT Science & Maths + Notes', unlocked: true },
+      { id: 'c9', cls: 'Class 9', name: 'Aarambh Science 2026', type: 'FREE', price: 0, desc: 'Full Physics, Chemistry, Bio & Maths', unlocked: false },
+      { id: 'c10', cls: 'Class 10', name: 'Udaan Board Booster', type: 'PAID', price: 499, desc: 'Board Special Live + PYQs + Test Series', unlocked: false },
+      { id: 'c11', cls: 'Class 11', name: 'Arjuna JEE/NEET 2026', type: 'PAID', price: 999, desc: 'Class 11 Full PCMB + DPP + Saarthi AI', unlocked: false },
+      { id: 'c12', cls: 'Class 12', name: 'Lakshya Target 2026', type: 'PAID', price: 1199, desc: 'Class 12 Boards + JEE/NEET Crash Course', unlocked: false }
+    ];
+
+    let lectures = JSON.parse(localStorage.getItem('trs_lectures')) || [
+      { title: 'L-01: Light - Reflection & Refraction', subject: 'Physics', batch: 'Class 10 - Udaan', video: 'https://youtube.com', pdf: 'https://ncert.nic.in' },
+      { title: 'L-01: Chemical Reactions & Equations', subject: 'Chemistry', batch: 'Class 10 - Udaan', video: 'https://youtube.com', pdf: 'https://ncert.nic.in' },
+      { title: 'L-01: Motion in a Straight Line', subject: 'Physics', batch: 'Class 11 - Arjuna', video: 'https://youtube.com', pdf: 'https://ncert.nic.in' },
+      { title: 'L-01: Electrostatics & Coulomb Law', subject: 'Physics', batch: 'Class 12 - Lakshya', video: 'https://youtube.com', pdf: 'https://ncert.nic.in' }
+    ];
+
+    let selectedBatchForUpi = null;
+
+    function sendOTP() {
+      const phone = document.getElementById('phone-input').value.trim();
+      if (phone.length < 10) return alert('Please enter a valid 10-digit mobile number.');
+      document.getElementById('step-phone').classList.add('hidden');
+      document.getElementById('step-otp').classList.remove('hidden');
+    }
+
+    function verifyOTP() {
+      const otp = document.getElementById('otp-input').value.trim();
+      if (otp !== '1234') return alert('Invalid OTP! Use 1234 for demo login.');
+      const name = document.getElementById('student-name').value.trim() || 'Student';
+      document.getElementById('user-badge').innerText = 'Hi, ' + name;
+      document.getElementById('login-screen').classList.add('hidden');
+      document.getElementById('app-shell').classList.remove('hidden');
+      renderBatches();
+      renderLectures('All');
+    }
+
+    function toggleSidebar() {
+      document.getElementById('sidebar').classList.toggle('-translate-x-full');
+      document.getElementById('sidebar-backdrop').classList.toggle('hidden');
+    }
+
+    function toggleTheme() {
+      document.documentElement.classList.toggle('dark');
+      const isDark = document.documentElement.classList.contains('dark');
+      document.getElementById('theme-icon').className = isDark ? 'fa-solid fa-moon text-xs' : 'fa-solid fa-sun text-xs';
+    }
+
+    function switchTab(tabId, btn) {
+      document.querySelectorAll('.tab-section').forEach(el => el.classList.add('hidden'));
+      document.getElementById('tab-' + tabId).classList.remove('hidden');
+      if (btn) {
+        document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active-nav'));
+        btn.classList.add('active-nav');
+        document.getElementById('page-title').innerText = btn.innerText.trim();
+      }
+      if (window.innerWidth < 1024 && !document.getElementById('sidebar').classList.contains('-translate-x-full')) {
+        toggleSidebar();
+      }
+    }
+
+    function renderBatches() {
+      const grid = document.getElementById('batch-grid');
+      grid.innerHTML = batches.map((b, idx) => `
+        <div class="bg-white dark:bg-darkcard border border-slate-200 dark:border-darkborder rounded-2xl p-5 flex flex-col justify-between">
+          <div>
+            <div class="flex justify-between items-center">
+              <span class="px-2.5 py-1 rounded-md bg-brand/15 text-brand text-[11px] font-bold">${b.cls}</span>
+              <span class="px-2.5 py-1 rounded-md text-[11px] font-bold ${b.type === 'FREE' ? 'bg-emerald-500/15 text-emerald-400' : 'bg-amber-500/15 text-amber-400'}">
+                ${b.type === 'FREE' ? 'FREE' : '₹' + b.price}
+              </span>
+            </div>
+            <h4 class="font-bold text-base mt-3">${b.name}</h4>
+            <p class="text-xs text-slate-400 mt-1">${b.desc}</p>
+          </div>
+          <div class="mt-5">
+            ${b.unlocked
+              ? `<button onclick="openBatchStudy('${b.cls} - ${b.name}')" class="w-full py-2.5 rounded-xl bg-emerald-600 text-white text-xs font-bold">Enrolled • Start Studying</button>`
+              : b.type === 'FREE'
+                ? `<button onclick="enrollFree(${idx})" class="w-full py-2.5 rounded-xl bg-brand hover:bg-brandhover text-white text-xs font-bold">Enroll Now (Free)</button>`
+                : `<button onclick="openUpiModal(${idx})" class="w-full py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-900 text-xs font-bold">Buy via UPI (₹${b.price})</button>`
             }
-            document.getElementById('step-phone').classList.add('hidden');
-            document.getElementById('step-otp').classList.remove('hidden');
-        }
+          </div>
+        </div>
+      `).join('');
+    }
 
-        function verifyOTP() {
-            const otp = document.getElementById('otp-input').value;
-            if(otp.length < 4) {
-                alert('Please enter 4-digit OTP');
-                return;
-            }
-            document.getElementById('login-screen').classList.add('hidden');
-            document.getElementById('main-app').classList.remove('hidden');
-        }
+    function enrollFree(idx) {
+      batches[idx].unlocked = true;
+      alert('Congratulations! ' + batches[idx].name + ' is now unlocked for free.');
+      renderBatches();
+    }
 
-        // Interactive Sidebar Navigation & Active Highlight Handler
-        function handleNav(element, tabId) {
-            document.querySelectorAll('.nav-item').forEach(btn => {
-                btn.classList.remove('bg-indigo-600', 'text-white', 'font-semibold', 'shadow');
-                btn.classList.add('text-slate-300', 'hover:bg-slate-800/60');
-            });
-            element.classList.remove('text-slate-300', 'hover:bg-slate-800/60');
-            element.classList.add('bg-indigo-600', 'text-white', 'font-semibold', 'shadow');
+    function openBatchStudy(title) {
+      document.getElementById('active-batch-banner').innerText = title;
+      switchTab('lectures');
+    }
 
-            const title = element.getAttribute('data-title') || 'RankUp JEE';
-            
-            if(tabId === 'coming-soon') {
-                document.getElementById('coming-soon-title').innerText = title;
-                switchTab('coming-soon');
-            } else {
-                switchTab(tabId);
-            }
-            document.getElementById('topbar-title').innerText = title;
-        }
+    function openUpiModal(idx) {
+      selectedBatchForUpi = idx;
+      const b = batches[idx];
+      document.getElementById('modal-batch-name').innerText = b.cls + ' - ' + b.name;
+      document.getElementById('modal-batch-price').innerText = '₹' + b.price;
+      document.getElementById('upi-deep-link').href = `upi://pay?pa=robertscience@upi&pn=TheRobertScience&am=${b.price}&cu=INR`;
+            document.getElementById('upi-modal').classList.remove('hidden');
+    }
 
-        // Tab Navigation Switcher
-        function switchTab(tabId) {
-            ['study', '3d-lab', 'library', 'video', 'schedule', 'coming-soon'].forEach(t => {
-                const el = document.getElementById('view-' + t);
-                if(el) el.classList.add('hidden');
-            });
-            const target = document.getElementById('view-' + tabId);
-            if(target) target.classList.remove('hidden');
-        }
+    function closeUpiModal() {
+      document.getElementById('upi-modal').classList.add('hidden');
+    }
 
-        function openVideoPlayer() { switchTab('video'); }
+    function confirmUpiPurchase() {
+      const utr = document.getElementById('utr-input').value.trim();
+      if (utr.length < 6) return alert('Please enter your UPI Transaction / UTR ID after payment.');
+      batches[selectedBatchForUpi].unlocked = true;
+      closeUpiModal();
+      alert('Payment Verified! Batch Unlocked.');
+      renderBatches();
+    }
 
-        // Video Player Controls
-        let isPlaying = true;
-        function togglePlay() {
-            isPlaying = !isPlaying;
-            document.getElementById('ctrl-play-icon').className = isPlaying ? 'fa-solid fa-pause' : 'fa-solid fa-play';
-            document.getElementById('play-pause-icon').className = isPlaying ? 'fa-solid fa-play text-xl ml-1' : 'fa-solid fa-pause text-xl';
-        }
-        function skipTime(sec) {
-            alert(`Skipped ${sec > 0 ? '+' : ''}${sec} seconds`);
-        }
-        function changeSpeed() {
-            const speed = document.getElementById('speed-select').value;
-            alert(`Playback speed set to ${speed}x`);
-        }
-        function changeQuality() {
-            const quality = document.getElementById('quality-select').value;
-            alert(`Video quality switched to ${quality}`);
-        }
+    function renderLectures(filter) {
+      const list = document.getElementById('lecture-list');
+      const filtered = filter === 'All' ? lectures : lectures.filter(l => l.subject === filter);
+      list.innerHTML = filtered.map(l => '<div class="bg-white dark:bg-darkcard border border-slate-200 dark:border-darkborder p-4 rounded-2xl flex flex-col justify-between gap-3"><div><div class="flex items-center gap-2 text-[10px] font-bold"><span class="px-2 py-0.5 rounded bg-brand/15 text-brand">' + l.subject + '</span><span class="text-slate-400">' + l.batch + '</span></div><h4 class="font-bold text-sm mt-2">' + l.title + '</h4></div><div class="flex gap-2"><button onclick="playLecture(\'' + l.title + '\', \'' + l.video + '\')" class="flex-1 py-2 rounded-lg bg-brand text-white text-xs font-semibold"><i class="fa-solid fa-play mr-1"></i> Watch Video</button><a href="' + l.pdf + '" target="_blank" class="px-3 py-2 rounded-lg bg-rose-500/15 text-rose-400 text-xs font-semibold"><i class="fa-solid fa-file-pdf mr-1"></i> PDF Notes</a></div></div>').join('');
+    }
 
-        // Fullscreen Toggle Handler
-        function toggleFullscreen() {
-            const container = document.getElementById('video-container');
-            const icon = document.getElementById('fullscreen-icon');
-            
-            if (!document.fullscreenElement && !document.webkitFullscreenElement && !document.msFullscreenElement) {
-                if (container.requestFullscreen) {
-                    container.requestFullscreen();
-                } else if (container.webkitRequestFullscreen) {
-                    container.webkitRequestFullscreen();
-                } else if (container.msRequestFullscreen) {
-                    container.msRequestFullscreen();
-                }
-                icon.className = 'fa-solid fa-compress text-sm';
-            } else {
-                if (document.exitFullscreen) {
-                    document.exitFullscreen();
-                } else if (document.webkitExitFullscreen) {
-                    document.webkitExitFullscreen();
-                } else if (document.msExitFullscreen) {
-                    document.msExitFullscreen();
-                }
-                icon.className = 'fa-solid fa-expand text-sm';
-            }
-        }
+    function filterLectures(sub) { renderLectures(sub); }
 
-        // Thumbs Up / Down Feedback Logic
-        function submitFeedback(type) {
-            const upBtn = document.getElementById('btn-thumbs-up');
-            const downBtn = document.getElementById('btn-thumbs-down');
-            const countUp = document.getElementById('count-up');
-            const countDown = document.getElementById('count-down');
+    function playLecture(title, url) {
+      document.getElementById('player-title').innerText = title;
+      document.getElementById('player-iframe').src = url;
+      document.getElementById('player-modal').classList.remove('hidden');
+    }
 
-            if(type === 'up') {
-                upBtn.classList.add('bg-emerald-600/30', 'text-emerald-400', 'border-emerald-500');
-                downBtn.classList.remove('bg-red-600/30', 'text-red-400', 'border-red-500');
-                countUp.innerText = parseInt(countUp.innerText) + 1;
-            } else {
-                downBtn.classList.add('bg-red-600/30', 'text-red-400', 'border-red-500');
-                upBtn.classList.remove('bg-emerald-600/30', 'text-emerald-400', 'border-emerald-500');
-                countDown.innerText = parseInt(countDown.innerText) + 1;
-            }
-            alert('Feedback submitted successfully! Thank you.');
-        }
+    function closePlayer() {
+      document.getElementById('player-iframe').src = '';
+      document.getElementById('player-modal').classList.add('hidden');
+    }
 
-        // 4-Option Numerical Poll Logic
-        function answerPoll(option, isCorrect) {
-            const buttons = document.querySelectorAll('.poll-btn');
-            buttons.forEach(btn => {
-                btn.classList.remove('bg-red-600/20', 'border-red-500', 'bg-emerald-600/20', 'border-emerald-500');
-                btn.style.pointerEvents = 'none'; // Lock further clicks
-            });
+    function addNewLecture() {
+      const title = document.getElementById('adm-title').value.trim();
+      const subject = document.getElementById('adm-subject').value;
+      const batch = document.getElementById('adm-batch').value.trim() || 'All Batches';
+      let video = document.getElementById('adm-video').value.trim();
+      const pdf = document.getElementById('adm-pdf').value.trim() || '#';
+      if (!title || !video) return alert('Please enter Lecture Title and Video Link.');
+      if (video.includes('watch?v=')) video = video.replace('watch?v=', 'embed/');
+      lectures.unshift({ title, subject, batch, video, pdf });
+      localStorage.setItem('trs_lectures', JSON.stringify(lectures));
+      alert('Lecture & PDF Published Successfully!');
+      renderLectures('All');
+      switchTab('lectures');
+    }
 
-            const feedback = document.getElementById('poll-feedback');
-            if(isCorrect) {
-                feedback.innerHTML = `<span class="text-emerald-400 font-bold"><i class="fa-solid fa-circle-check"></i> Correct Answer! Option B is right.</span>`;
-            } else {
-                feedback.innerHTML = `<span class="text-red-400 font-bold"><i class="fa-solid fa-circle-xmark"></i> Incorrect! Correct Answer is Option B.</span>`;
-            }
-        }
+    function updateLiveStream() {
+      let url = document.getElementById('custom-live-url').value.trim();
+      if (!url) return;
+      if (url.includes('watch?v=')) url = url.replace('watch?v=', 'embed/');
+      document.getElementById('live-frame').src = url;
+    }
 
-        // Add Comment Functionality
-        function addComment() {
-            const input = document.getElementById('comment-input');
-            const box = document.getElementById('comments-box');
-            if(!input.value.trim()) return;
+    function checkQuiz(btn, isCorrect) {
+      const fb = document.getElementById('quiz-feedback');
+      if (isCorrect) {
+        btn.classList.add('bg-emerald-600', 'text-white');
+        fb.innerText = 'Correct! Coulomb is the SI unit of electric charge.';
+        fb.className = 'text-xs font-bold text-emerald-400';
+      } else {
+        btn.classList.add('bg-rose-600', 'text-white');
+        fb.innerText = 'Wrong answer. Try again!';
+        fb.className = 'text-xs font-bold text-rose-400';
+      }
+    }
 
-            const newComment = document.createElement('div');
-            newComment.className = 'bg-slate-950 p-2.5 rounded-xl border border-slate-800';
-            newComment.innerHTML = `<span class="font-bold text-indigo-400">pappu sahni:</span> ${input.value}`;
-            box.appendChild(newComment);
-            input.value = '';
-            box.scrollTop = box.scrollHeight;
-        }
-
-        // AI Doubt Assistant
-        function askAI() {
-            const input = document.getElementById('ai-input');
-            const box = document.getElementById('ai-chat-box');
-            if(!input.value.trim()) return;
-
-            const userMsg = document.createElement('div');
-            userMsg.className = 'bg-indigo-600/20 p-3 rounded-2xl border border-indigo-500/30 text-white text-right';
-            userMsg.innerHTML = `<p class="font-semibold text-indigo-300 mb-1">You:</p>${input.value}`;
-            box.appendChild(userMsg);
-
-            const query = input.value;
-            input.value = '';
-            box.scrollTop = box.scrollHeight;
-
-            setTimeout(() => {
-                const botMsg = document.createElement('div');
-                botMsg.className = 'bg-slate-950 p-3 rounded-2xl border border-slate-800 text-slate-300';
-                botMsg.innerHTML = `<p class="font-semibold text-indigo-400 mb-1">RankUp AI Bot:</p>Great question regarding "${query}". According to JEE physics principles, this is solved by applying standard conservation laws and formula substitution.`;
-                box.appendChild(botMsg);
-                box.scrollTop = box.scrollHeight;
-            }, 800);
-        }
-
-        // Working Dark/Light Theme Toggle
-        function toggleTheme() {
-            const html = document.documentElement;
-            const icon = document.getElementById('theme-icon');
-            if(html.classList.contains('dark')) {
-                html.classList.remove('dark');
-                icon.className = 'fa-solid fa-sun text-amber-500';
-            } else {
-                html.classList.add('dark');
-                icon.className = 'fa-solid fa-moon text-slate-400';
-            }
-        }
-    </script>
+    function askSaarthi() {
+      const inp = document.getElementById('ai-question');
+      const box = document.getElementById('ai-chat-box');
+      if (!inp.value.trim()) return;
+      box.innerHTML += '<p class="text-right text-slate-300"><b>You:</b> ' + inp.value + '</p>';
+      box.innerHTML += '<p class="text-brand"><b>Saarthi AI:</b> Great question! Check your Batch Notes &amp; Pi Lab simulation for step-by-step concept clarity.</p>';
+      inp.value = '';
+      box.scrollTop = box.scrollHeight;
+    }
+      </script>
 </body>
 </html>
